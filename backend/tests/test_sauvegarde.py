@@ -2,9 +2,12 @@
 jour d'un sinistre : exporter une base vivante, la restaurer dans une base
 VIDE, vérifier table par table — puis s'en servir (connexion, lecture d'une
 page achetée, atelier de l'auteur)."""
+import contextlib
+import importlib.util
 import io
 import os
 import tempfile
+from unittest import mock
 
 import config
 import db
@@ -110,3 +113,103 @@ class Restauration(TestBase):
         os.environ.pop("SOZO_CLE_SAUVEGARDE", None)
         with self.assertRaises(sauvegarde.Refus):
             sauvegarde.exporter(self.fichier + ".clair")                   # ni clé, ni --sans-chiffrement explicite
+
+    def test_une_seule_photo_pendant_que_la_base_vit(self):
+        """Un auteur et son livre naissent PENDANT la copie, entre la lecture des
+        comptes et celle des livres : la copie ne doit pas contenir le livre sans
+        son auteur (elle ne se restaurerait plus)."""
+        lire, ne = db.Connexion.tous, []
+
+        def tous(cx, sql, params=()):
+            if sql.startswith("SELECT * FROM books") and not ne:
+                ne.append(True)
+                Personne(self.app, "auteur").livre(titre="Né pendant la copie")
+            return lire(cx, sql, params)
+
+        chemin = self.fichier + ".vivante"
+        with mock.patch.object(db.Connexion, "tous", tous):
+            sauvegarde.exporter(chemin, self.cle)
+        self.assertTrue(ne)
+        t = sauvegarde.lire(chemin, self.cle)["tables"]
+        colonne = lambda table, nom: {l[t[table]["colonnes"].index(nom)] for l in t[table]["lignes"]}  # noqa: E731
+        self.assertLessEqual(colonne("books", "owner_id"), colonne("users", "id"))
+
+    def test_base_sans_compte_refusee(self):
+        """Mauvaise base, ou base recréée : la copie de nuit ne doit pas remplacer
+        les bonnes copies du coffre par des copies vides."""
+        var, ancien = base_vide()
+        try:
+            db.appliquer_schema()
+            chemin = self.fichier + ".vide"
+            with self.assertRaises(sauvegarde.Refus) as e:
+                sauvegarde.exporter(chemin, self.cle)
+            self.assertIn("Aucun compte", str(e.exception))
+            self.assertFalse(os.path.exists(chemin))
+        finally:
+            os.environ[var] = ancien
+
+
+class JournalPublic(TestBase):
+    """--discret : la copie de nuit écrit dans un journal que tout le monde peut
+    lire (dépôt public). Ni compte, ni adresse, ni nombre de lignes."""
+
+    def outil(self, *args):
+        spec = importlib.util.spec_from_file_location("outil_sauvegarde", os.path.join(config.RACINE_BACKEND, "tools", "sauvegarde.py"))
+        m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(m)
+        ecrit = io.StringIO()
+        with contextlib.redirect_stdout(ecrit), mock.patch.dict(os.environ, {"SOZO_CLE_SAUVEGARDE": self.cle}):
+            try:
+                m.main([*args, "--discret"])
+                code = 0
+            except SystemExit as e:                                        # sys.exit("texte") : le texte part au journal, code 1
+                code = e.code if isinstance(e.code, int) else 1
+                ecrit.write("" if isinstance(e.code, int) else str(e.code))
+        return code, ecrit.getvalue()
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.personne = Personne(cls.app, nom="Lectrice Discrète")
+        cls.cle = sauvegarde.nouvelle_cle()
+        cls.fichier = os.path.join(tempfile.mkdtemp(prefix="sozo-sauv-"), "sozo.sauv")
+
+    def test_copie_relecture_restauration_sans_un_chiffre(self):
+        for args in (("exporter", self.fichier), ("verifier", self.fichier)):
+            code, journal = self.outil(*args)
+            self.assertEqual(code, 0, journal)
+            self.assertNotRegex(journal, r"\d|users|@")
+        var, ancien = base_vide()
+        try:
+            code, journal = self.outil("restaurer", self.fichier)
+            self.assertEqual(code, 0, journal)
+            self.assertNotRegex(journal, r"\d|users|@")
+        finally:
+            os.environ[var] = ancien
+
+    def test_une_erreur_de_la_base_ne_recopie_pas_la_ligne(self):
+        """La base refuse un doublon et cite l'adresse e-mail dans son message :
+        le journal n'en garde que le type d'erreur."""
+        self.assertEqual(self.outil("exporter", self.fichier)[0], 0)
+        doc = sauvegarde.lire(self.fichier, self.cle)
+        u = doc["tables"]["users"]
+        double = list(u["lignes"][0])
+        double[u["colonnes"].index("id")] += 1000                          # même e-mail, autre compte
+        u["lignes"].append(double)
+        var, ancien = base_vide()
+        try:
+            with mock.patch.object(sauvegarde, "lire", return_value=doc):
+                code, journal = self.outil("restaurer", self.fichier)
+        finally:
+            os.environ[var] = ancien
+        self.assertEqual(code, 1)
+        self.assertIn("ÉCHEC", journal)
+        self.assertNotIn(self.personne.email, journal)
+        self.assertNotIn("email", journal)
+
+    def test_un_ecart_nomme_la_table_sans_compter(self):
+        with mock.patch.object(sauvegarde, "restaurer", return_value={"ok": False, "ecarts": {"books": "3 ligne(s) restaurée(s), 4 attendue(s)"}}):
+            code, journal = self.outil("restaurer", self.fichier)
+        self.assertEqual(code, 1)
+        self.assertIn("books", journal)
+        self.assertNotRegex(journal, r"\d")

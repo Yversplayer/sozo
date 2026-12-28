@@ -76,6 +76,21 @@ def _colonnes(cx, t):
     return db._colonnes(cx, t)
 
 
+def _figer(cx):
+    """UNE photo de la base pour toute la lecture (28/12/2026).
+
+    Sans elle, les tables sont lues l'une après l'autre dans une base qui vit :
+    un compte et son livre créés pendant la copie y laissaient le livre SANS son
+    auteur, et la restauration échouait sur la clé étrangère. La copie de nuit
+    lit la base en service. Lecture seule : elle ne peut rien y écrire."""
+    if cx.moteur == "postgres":
+        from psycopg import IsolationLevel
+        cx.brute.isolation_level = IsolationLevel.REPEATABLE_READ
+        cx.brute.read_only = True
+    else:
+        cx.execute("BEGIN")
+
+
 def _fernet(cle):
     from cryptography.fernet import Fernet
     try:
@@ -92,8 +107,13 @@ def exporter(chemin, cle=None, sans_chiffrement=False):
     t0 = time.time()
     cx = db.connecter(globale=True)
     try:
+        _figer(cx)
         version = cx.un("SELECT version FROM schema_meta")["version"]
         donnees = _lire_tables(cx)
+        if not donnees["users"]["n"]:
+            # Mauvaise base, ou base recréée et pas encore restaurée : chaque nuit,
+            # une copie vide prendrait la place d'une bonne dans le coffre.
+            raise Refus("Aucun compte dans cette base : rien à sauvegarder, aucune copie écrite.")
         fichiers = {}
         import manuscrits
         for imp in cx.tous("SELECT DISTINCT empreinte, nature FROM imports WHERE efface_le IS NULL"):
