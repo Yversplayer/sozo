@@ -1,0 +1,117 @@
+# Copie de nuit de Sōzō, HORS de Supabase et de Render, puis essai de restauration.
+#
+# 1. Toutes les tables partent dans un fichier CHIFFRÉ (backend/sauvegarde.py),
+#    rangé dans un compartiment privé Cloudflare R2.
+# 2. Une autre machine reprend cette copie dans le coffre, la restaure dans une
+#    base vierge et compare chaque table : une copie jamais restaurée n'est pas
+#    une sauvegarde.
+# Un échec, et GitHub écrit au propriétaire.
+#
+# Mise en place, restauration réelle, dépannage : docs/SAUVEGARDE.md.
+# Secrets à poser UNE fois (Settings → Secrets and variables → Actions) :
+#   SUPABASE_DB_URL       déjà posé (tâche « Base Supabase active »)
+#   SOZO_CLE_SAUVEGARDE   clé de chiffrement (aussi dans Bitwarden : sans elle, aucune copie ne se relit)
+#   R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET
+# Puis la variable SAUVEGARDE_ACTIVE = oui : sans elle, rien ne part la nuit.
+#
+# Le dépôt est public, ses journaux aussi : --discret n'affiche ni nombre de
+# lignes ni texte d'erreur, et aucune copie n'est jointe à la tâche.
+# GitHub suspend les tâches planifiées d'un dépôt public après 60 jours sans
+# commit : un commit ou « Enable workflow » les relance.
+name: Sauvegarde de nuit
+
+on:
+  schedule:
+    - cron: "17 2 * * *" # 3 h 17 à Kinshasa (UTC+1)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sauvegarde
+  cancel-in-progress: false
+
+env:
+  SOZO_DB_BACKEND: postgres
+  SOZO_PG_SCHEMA: public
+  SOZO_PG_ROLE: sozo_app
+
+jobs:
+  copie:
+    # La nuit, seulement si SAUVEGARDE_ACTIVE = oui ; à la main (« Run workflow »), toujours.
+    if: github.event_name == 'workflow_dispatch' || vars.SAUVEGARDE_ACTIVE == 'oui'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      nom: ${{ steps.depot.outputs.nom }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: Outils (rclone, deux bibliothèques Python)
+        run: bash tools/sauvegarde/outils.sh
+      - name: Copier la base dans un fichier chiffré, puis relire ce fichier
+        env:
+          SOZO_DATABASE_URL: ${{ secrets.SUPABASE_DB_URL }}
+          SOZO_CLE_SAUVEGARDE: ${{ secrets.SOZO_CLE_SAUVEGARDE }}
+          PGSSLMODE: require
+          PGCONNECT_TIMEOUT: "20" # une base muette se signale en 20 s, pas en 130
+        run: |
+          if [ -z "$SOZO_DATABASE_URL" ] || [ -z "$SOZO_CLE_SAUVEGARDE" ]; then
+            echo "::error::Secret SUPABASE_DB_URL ou SOZO_CLE_SAUVEGARDE absent (Settings → Secrets and variables → Actions ; voir docs/SAUVEGARDE.md)."
+            exit 1
+          fi
+          python backend/tools/sauvegarde.py exporter "$RUNNER_TEMP/copie.sauv" --discret
+          python backend/tools/sauvegarde.py verifier "$RUNNER_TEMP/copie.sauv" --discret
+      - name: Ranger la copie dans le coffre
+        id: depot
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+        run: bash tools/sauvegarde/coffre.sh deposer "$RUNNER_TEMP/copie.sauv"
+
+  essai:
+    needs: copie
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      vierge:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: essai
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: Outils (rclone, deux bibliothèques Python)
+        run: bash tools/sauvegarde/outils.sh
+      - name: Reprendre la copie de cette nuit dans le coffre
+        env:
+          NOM: ${{ needs.copie.outputs.nom }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+        run: bash tools/sauvegarde/coffre.sh reprendre "$NOM" "$RUNNER_TEMP/copie.sauv"
+      # Ici, l'adresse de la base réelle n'est donnée à aucune étape : l'essai ne peut pas la toucher.
+      - name: La restaurer dans une base vierge et comparer chaque table
+        env:
+          SOZO_DATABASE_URL: postgresql://postgres:essai@localhost:5432/postgres
+          SOZO_CLE_SAUVEGARDE: ${{ secrets.SOZO_CLE_SAUVEGARDE }}
+        run: |
+          psql -v ON_ERROR_STOP=1 -q -f tools/sauvegarde/base-vierge.sql "$SOZO_DATABASE_URL"
+          python backend/tools/sauvegarde.py restaurer "$RUNNER_TEMP/copie.sauv" --discret
