@@ -22,7 +22,7 @@ Ajouts du 17/10/2026 (déployés) :
 - import : 40 Mo décompressés au plus (pic mesuré ~170 Mo au lieu de 300) ;
 - notifications d'appareil ACTIVES : `SOZO_VAPID_AUTO=1` sur Render, paire générée par le serveur et gardée dans `reglages` (ne pas la supprimer : tous les téléphones devraient se réinscrire).
 
-Pas encore actif en ligne : e-mails (mot de passe d'application Gmail → `SOZO_EMAIL_MODE=smtp` + `SOZO_SMTP_PASSWORD`), sauvegardes chiffrées hors site (clé + lieu de stockage à choisir par le propriétaire), paiements (numéros Mobile Money `SOZO_PAIEMENT_NUMEROS`), nom de domaine.
+Pas encore actif en ligne : e-mails (mot de passe d'application Gmail → `SOZO_EMAIL_MODE=smtp` + `SOZO_SMTP_PASSWORD`), sauvegarde de nuit chiffrée hors site (prête, §19 : il manque le coffre, la clé et les secrets du propriétaire), paiements (numéros Mobile Money `SOZO_PAIEMENT_NUMEROS`), nom de domaine.
 Limite connue de l'offre gratuite Render : un PDF de 2 000 pages prend ~13 s sur un Mac ; sur 0,1 CPU il peut dépasser les 30 s de l'analyse et être refusé (« a pris trop de temps »).
 
 Ajouts du 17-18/10/2026 (déployés, commit b29e2e5) :
@@ -178,7 +178,7 @@ cd /Users/macbookpro/sozo && backend_venv/bin/python backend/tools/pg_tests.py
 - **Mot de passe** : code à 6 chiffres (15 min, 5 essais, usage unique) pour l'oubli et pour le changement (avec le mot de passe actuel).
 - **Notifications** : cloche, appareil (Web Push, `app/sw.js`, clés VAPID) et e-mail selon les préférences (Mon compte → Notifications). Tâches périodiques : `taches.py`, `tools/taches.py`.
 - **Plume** : carte de membre dorée en 3D et comparaison animée (`app/plume.css`, `S.buy.plume`).
-- **Sauvegardes** : `tools/sauvegarde.py`. Restauration exercée sur SQLite et PostgreSQL le 16/10.
+- **Sauvegardes** : `tools/sauvegarde.py`. Restauration exercée sur SQLite et PostgreSQL le 16/10. Copie de nuit hors site prête, pas active (§19).
 - **Manuscrits d'origine** : effacés 90 jours après l'import ou à la suppression du compte (`manuscrits.py`).
 - **Administration** (`admin/`) :
   - comptes séparés, créés uniquement en ligne de commande ;
@@ -189,7 +189,7 @@ cd /Users/macbookpro/sozo && backend_venv/bin/python backend/tools/pg_tests.py
 ## 4. Ce qui n'est PAS fait — ne jamais le présenter comme fait
 - **Aucun agrégateur Mobile Money réel.** Plume n'est pas un abonnement récurrent.
 - **Les e-mails sont prêts mais en mode capture** : il faut le « mot de passe d'application » Gmail du propriétaire (`SOZO_SMTP_PASSWORD`) pour qu'ils partent. SMS et WhatsApp : aucun fournisseur.
-- **Déployé le 16/10/2026** (§0). La restauration a été exercée en local (SQLite et PostgreSQL), pas sur une base de production. La planification des sauvegardes et le stockage hors site restent à mettre en place.
+- **Déployé le 16/10/2026** (§0). La restauration a été exercée en local (SQLite et PostgreSQL), pas sur une base de production. **La sauvegarde de nuit est écrite mais ne tourne pas** : tant que le propriétaire n'a pas fait la mise en place (`docs/SAUVEGARDE.md`, partie 2), il n'existe AUCUNE copie de la base (§19).
 - **Notifications d'appareil** : chiffrement vérifié par un test, mais jamais reçues sur un vrai téléphone (le navigateur intégré les bloque). À essayer sur un téléphone après le déploiement (HTTPS obligatoire).
 - Réorganisation des pages limitée aux brouillons placés APRÈS la dernière page sortie (`/pages/ordre`) : les droits d'achat sont liés aux numéros, une page sortie ne bouge jamais.
 - **Pour le bas de page et la mise en ligne, il manque les informations du propriétaire** : éditeur légal (nom, adresse, RCCM), numéros Mobile Money par opérateur, nom de domaine, réseaux sociaux, e-mail de l'administrateur. Les textes (charte, CGU, confidentialité) existent en PROJET depuis le 21/10 : ils n'ont pas de valeur juridique tant que le propriétaire ne les a pas validés et complétés.
@@ -285,3 +285,12 @@ Le propriétaire a changé d'ordinateur (Mac → PC Windows, dépôt cloné dans
 - **Quota Render** : 750 h gratuites par mois et par ESPACE ; `sozo-api` et `klassio-api` sont dans le même espace (« Yvon's workspace »). Sōzō éveillé en permanence = ~744 h un mois de 31 jours : Klassio reste endormi ; le réveiller plus de ~6 h un tel mois épuiserait le quota et Render suspendrait les DEUX jusqu'au mois suivant. Choix fait le 22/11 (le propriétaire n'avait pas de préférence) : Sōzō éveillé, Klassio endormi jusqu'à l'école pilote (Render Starter, 7 $/mois, prévu de toute façon).
 - **Base Supabase gardée active** : `/api/sante` n'interroge pas la base, et Supabase met en pause un projet gratuit sans assez de vraies requêtes sur 7 jours. Tâche GitHub Actions `.github/workflows/supabase-actif.yml` : lit une ligne de `books` quatre fois par jour, directement dans Supabase (secret de dépôt `SUPABASE_DB_URL` = même valeur que `SOZO_DATABASE_URL` sur Render, posé par le propriétaire). Rien n'est affiché (dépôt et journaux publics). GitHub suspend les tâches planifiées d'un dépôt public après 60 jours sans commit : un commit ou « Enable workflow » les relance. Même tâche dans klassio-saas.
 - **Application Android refaite le 22/11/2026** (PWABuilder, même paquet `dev.workers.mudeyimusimwa.sozo.twa`, version 1.0.0.0) : icône plume seule, barres blanches `#FFFFFF` (l'APK du 30/10 avait l'ancienne icône et des barres bordeaux `#6B0F1A`). La clé du 30/10 (empreinte `2B:49:AE…4C:FB`) est restée sur le Mac, introuvable : **nouvelle clé**, empreinte `22:9A:D3:3D:62:74:0D:FA:78:62:80:3A:58:E5:8B:C1:3F:14:BF:E8:29:F5:FC:E2:E7:FD:EC:7F:FB:6F:C2:63`, ajoutée à `ASSETLINKS` (`cloudflare/worker.js`) à côté de l'ancienne. Les téléphones qui ont l'ancienne application doivent la DÉSINSTALLER avant d'installer la nouvelle (clé différente). Le zip PWABuilder (`signing.keystore` + `signing-key-info.txt`) est chez le propriétaire : à garder en lieu sûr (Google Drive + Bitwarden), jamais dans le dépôt.
+
+## 19. Sauvegarde de nuit (29/12/2026) — PRÊTE, PAS ACTIVE : aucune copie n'existe encore
+
+- **Ce que c'est** : `.github/workflows/sauvegarde-nuit.yml`, chaque nuit vers 3 h 17 (Kinshasa). Tâche `copie` : export chiffré, relu, puis rangé dans un compartiment privé Cloudflare R2 (`quotidien/` 31 nuits, `mensuel/` un an). Tâche `essai`, sur une autre machine : reprend la copie DANS le coffre, la restaure dans un PostgreSQL 17 vierge et compare chaque table. L'adresse de la base réelle n'est jamais donnée à `essai`.
+- **Reste au propriétaire** (`docs/SAUVEGARDE.md`, partie 2) : compartiment R2, jeton, clé, cinq secrets GitHub, *Run workflow*, puis la variable `SAUVEGARDE_ACTIVE` = `oui`. Sans elle, rien ne part la nuit. Ensuite, répéter une fois la restauration réelle (partie 3).
+- **Ajouts au moteur** (`backend/sauvegarde.py`) : une seule photo de la base pendant toute la copie (`_figer` ; sinon un livre créé pendant la copie partait sans son auteur, et la restauration échouait) ; refus d'une base sans aucun compte (une copie vide ne prend pas la place d'une bonne). `--discret` (`backend/tools/sauvegarde.py`) : ni nombre de lignes ni texte d'erreur, car les journaux du dépôt sont publics. Aucun changement de schéma ; le serveur n'importe pas ce module : **pas de Manual Deploy**.
+- **Vérifié sur le PC Windows** : deux suites vertes (262 tests ; sautés : 9 sous SQLite, 4 sous PostgreSQL, ceux du pooler, qui demandent un socket Unix) ; chaque nouveau garde-fou vu tomber sur les deux moteurs ; la vraie tâche répétée étape par étape avec un faux R2, une connexion chiffrée et treize pannes ; les commandes du guide jouées telles quelles vers une base où `postgres` n'est pas super-utilisateur, comme chez Supabase.
+- **Pas vérifié** : GitHub lui-même (horaire, `apt-get`, actions officielles), le vrai R2, la vraie base. Le premier *Run workflow* le dira.
+- **Piège** : sur un Windows en français, `pip install -r requirements.txt` s'arrête sur les accents du fichier. Poser `$env:PYTHONUTF8 = '1'` avant.

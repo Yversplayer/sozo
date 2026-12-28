@@ -2,7 +2,7 @@
 
 Plateforme de lecture et de publication page par page : livres gratuits, payants ou mixtes, parutions programmées, Bible intégrée, correcteur du français, atelier d'auteur, paiement Mobile Money vérifié par l'équipe.
 
-> **État au 18/10/2026 : en ligne depuis le 16/10** (Cloudflare → Render → Supabase, voir `REPRISE.md` §0). Aucun agrégateur de paiement n'est branché. L'envoi d'e-mails est prêt (Gmail SMTP ou Brevo) mais reste en mode capture tant que le mot de passe d'application n'est pas saisi. La restauration de sauvegarde a été exercée (SQLite et PostgreSQL), pas encore sur la base de production.
+> **État au 18/10/2026 : en ligne depuis le 16/10** (Cloudflare → Render → Supabase, voir `REPRISE.md` §0). Aucun agrégateur de paiement n'est branché. L'envoi d'e-mails est prêt (Gmail SMTP ou Brevo) mais reste en mode capture tant que le mot de passe d'application n'est pas saisi. La restauration de sauvegarde a été exercée (SQLite et PostgreSQL), pas encore sur la base de production. La sauvegarde de nuit est prête, pas encore active (`docs/SAUVEGARDE.md`).
 
 ## Lancer en local
 
@@ -140,7 +140,9 @@ backend_venv/bin/python backend/tools/sauvegarde.py restaurer sozo.sauv  # base 
 - **Restauration** : uniquement dans une base vide, puis vérification table par table. Un octet modifié ou une mauvaise clé fait refuser la restauration.
 - **Exercice du 16/10/2026** : la base de développement (683 lignes, 24 tables) a été restaurée dans SQLite en 0,25 s et dans PostgreSQL 16 en 1,3 s, puis utilisée. Connexions, atelier, catalogue et droits sont intacts.
 - **Délai de remise en service (RTO)** : celui de la mise en route d'une base vide, plus quelques secondes de restauration.
-- **Perte de données maximale (RPO)** : l'écart entre deux sauvegardes. **La planification et le stockage hors site ne sont pas encore en place.**
+- **Perte de données maximale (RPO)** : l'écart entre deux sauvegardes, donc une journée avec la sauvegarde de nuit.
+- **Sauvegarde de nuit** (`.github/workflows/sauvegarde-nuit.yml`) : copie chiffrée dans un coffre Cloudflare R2, puis restauration d'essai dans une base vierge, chaque nuit. **Prête, pas encore active** : mise en place, restauration réelle et messages d'erreur dans [docs/SAUVEGARDE.md](docs/SAUVEGARDE.md).
+- `--discret` : même travail, sans aucun nombre ni détail d'erreur. À utiliser dès que le journal est public.
 
 ## Administration
 
@@ -165,6 +167,6 @@ Les droits, le registre et les tests ne changent pas. Le simulateur (`POST /api/
 
 - Aucun agrégateur réel ; Plume n'est pas un abonnement récurrent (30 jours payés une fois).
 - E-mails : prêts, mais en mode capture tant que `SOZO_SMTP_PASSWORD` (mot de passe d'application Gmail) n'est pas saisi.
-- Sauvegardes : outil et restauration éprouvés ; planification quotidienne et stockage hors site à mettre en place au déploiement.
+- Sauvegardes : la copie de nuit hors site est prête, mais ne tourne pas tant que le propriétaire n'a pas créé le coffre, la clé et les secrets (`docs/SAUVEGARDE.md`, partie 2).
 - SMS et WhatsApp : aucun fournisseur.
 - Réorganisation limitée aux brouillons de fin de livre : les droits d'achat sont attachés aux numéros de page, déplacer une page sortie les fausserait.
