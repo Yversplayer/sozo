@@ -13,6 +13,14 @@ aucune ne représente un auteur, un lecteur ou un livre réel.
 Résolution limitée à 960 px de large pour la plupart : à remplacer
 (Higgsfield ou photos propres) avant une mise en ligne.
 
+## Maquette et logo de l'application Flutter
+`docs/maquettes/` : les photos sont celles de `images/` (CC0). Celle de l'accueil
+vient de `images/lecteur-livre-rouge.webp` : livre recoloré en violet, fond
+assombri, visage non retouché. Les images de l'entrée (croix, eau, lumière) et
+le logo (`docs/logo/`) ont été dessinés pour SŌZŌ. Polices : Archivo et Literata
+(licence SIL OFL), chargées depuis Google Fonts dans la maquette seulement.
+Livres, auteurs, chiffres et avis des images sont inventés.
+
 ## Données
 **Catalogue d'exemple de l'application** (`backend/tools/demo.json`, écrit par
 `demo_catalogue.py`, 18/10/2026) : 12 auteurs et 14 livres de foi chrétienne,

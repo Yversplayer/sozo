@@ -1,6 +1,6 @@
 # REPRISE — Sōzō (état au 21/10/2026)
 
-À lire en entier avant de toucher au code. Puis lire `README.md` (lancement, tests, garanties, architecture).
+À lire en entier avant de toucher au code. Puis lire `README.md` (lancement, tests, garanties, architecture). **Pour l'application Flutter, aller droit au §20.**
 
 ## 0. En ligne depuis le 16/10/2026
 
@@ -134,7 +134,7 @@ Commits `563625a` (serveur) puis la refonte des écrans. Suites : 168 tests SQLi
 - **On développe d'abord pour les AUTEURS (19/10)** : « Écrire » vient en premier partout (menu, barre du bas au centre, inscription), l'outillage auteur à un ou deux clics.
 - **Le recueil « Sōzō » de Nawezi N. est PERSONNEL** : jamais dans le catalogue, jamais cité.
 - Il faut un compte pour entrer dans le logiciel. Les livres de la landing servent de vitrine.
-- Web d'abord (SaaS), pas d'application native pour l'instant.
+- Web d'abord (SaaS). « Pas d'application native pour l'instant » est remplacé depuis le 28/12/2026 : voir §20.
 - Le propriétaire veut être consulté sur ce qui change l'apparence. Il a laissé « libre arbitre » pour le reste.
 - **Décisions prises le 16/10, modifiables sur sa demande** :
   - un remboursement retire le droit de lecture ;
@@ -294,3 +294,22 @@ Le propriétaire a changé d'ordinateur (Mac → PC Windows, dépôt cloné dans
 - **Vérifié sur le PC Windows** : deux suites vertes (262 tests ; sautés : 9 sous SQLite, 4 sous PostgreSQL, ceux du pooler, qui demandent un socket Unix) ; chaque nouveau garde-fou vu tomber sur les deux moteurs ; la vraie tâche répétée étape par étape avec un faux R2, une connexion chiffrée et treize pannes ; les commandes du guide jouées telles quelles vers une base où `postgres` n'est pas super-utilisateur, comme chez Supabase.
 - **Pas vérifié** : GitHub lui-même (horaire, `apt-get`, actions officielles), le vrai R2, la vraie base. Le premier *Run workflow* le dira.
 - **Piège** : sur un Windows en français, `pip install -r requirements.txt` s'arrête sur les accents du fichier. Poser `$env:PYTHONUTF8 = '1'` avant.
+
+## 20. L'application Flutter (28 et 29/12/2026) — dessinée, pas encore écrite
+
+Le 28/12, le propriétaire a décidé de refaire l'application en natif avec Flutter : Android d'abord, iPhone ensuite, sans perdre une fonction. **Le site et le serveur ne changent pas** ; l'identité bordeaux et or (§2) reste celle du site. L'application a son propre style.
+
+| À lire | Ce qu'on y trouve |
+|---|---|
+| [docs/ORGANISATION.md](docs/ORGANISATION.md) | **par où commencer** : les cinq menus (Accueil, Inspiration, Plume, Notes, Mon profil), où va chaque fonction, ce qui manque au serveur |
+| [docs/STYLE.md](docs/STYLE.md) | l'apparence, approuvée le 29/12 : crème, blocs de couleur, violet et noir |
+| [docs/logo/LISEZ-MOI.md](docs/logo/LISEZ-MOI.md) | le logo officiel, choisi le 29/12, et ses fichiers d'icône |
+| [docs/ENTREE.md](docs/ENTREE.md), [docs/LECTURE.md](docs/LECTURE.md), [docs/ESPACE-AUTEUR.md](docs/ESPACE-AUTEUR.md) | les écrans, un par un |
+| [docs/AUDIT-FLUTTER.md](docs/AUDIT-FLUTTER.md) | l'audit du 28/12 : fonctions, serveur, boutiques, coûts, étapes |
+| `docs/JOURNAL-FLUTTER.md` | l'état du développement |
+| [docs/maquettes/neo/source](docs/maquettes/neo/source/) | la maquette qui marche : ouvrir `essayer.html` dans Edge ou Chrome |
+
+- **Fait** : l'audit, le style, le logo, 55 écrans en maquette et leurs essais. Aucun écran n'est encore écrit en Flutter.
+- **Ensuite** : redessiner la maquette avec les cinq menus, un menu à la fois, chacun montré au propriétaire avant le suivant.
+- **Avant de toucher au serveur** : une sauvegarde de la base, relue et restaurée. Celle de nuit est prête, à allumer par le propriétaire (§19).
+- **GitHub** : l'envoi du 29/12/2026 repousse au 27/02/2027 l'arrêt automatique des tâches planifiées (§18 et §19).
