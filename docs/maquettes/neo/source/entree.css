@@ -1,0 +1,54 @@
+/* Connexion, Inscription, Bienvenue : deux mondes séparés par une vague. Les images et leurs copies floues sont prêtes d'avance. */
+#entree{background:#05070E;color:#fff;touch-action:none}
+.monde{position:absolute;inset:0;overflow:hidden}
+.scene{position:absolute;inset:0;background-size:360px 820px;transform-origin:50% 20%}
+.m-nuit .scene{background-image:url(img/priere-nuit.webp)}.m-violet .scene{background-image:url(img/priere-violet.webp)}
+.m-violet{clip-path:inset(0 0 100% 0)}
+/* le verre : la copie floue, un voile de couleur, un filet de lumière, un grain */
+.verre{position:absolute;left:14px;right:14px;bottom:14px;border-radius:34px;overflow:hidden;padding:20px 18px 18px;isolation:isolate;transition:transform .55s cubic-bezier(.2,.7,.2,1),opacity .4s}
+.verre::before{content:"";position:absolute;z-index:-2;left:-14px;bottom:-14px;width:360px;height:820px;background-size:360px 820px}
+.verre::after{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;border:1px solid;pointer-events:none}
+.m-nuit .verre::before{background-image:radial-gradient(210px 190px at 180px 436px,rgba(196,218,255,.34),rgba(150,186,255,.12) 55%,transparent),linear-gradient(200deg,rgba(214,230,255,.20),rgba(96,146,255,.20) 46%,rgba(160,190,255,.13)),url(img/priere-nuit-flou.webp)}
+.m-nuit .verre::after{border-color:rgba(226,238,255,.62) rgba(200,220,255,.30) rgba(200,220,255,.16) rgba(200,220,255,.30)}
+.m-violet .verre{bottom:74px;padding-top:23px}.m-violet .verre::before{bottom:-74px;background-image:radial-gradient(150px 260px at 214px 470px,rgba(74,8,80,.46),rgba(74,8,80,0)),linear-gradient(200deg,rgba(255,232,255,.17),rgba(255,225,255,.03) 50%,rgba(255,225,255,.06)),linear-gradient(rgba(74,4,80,.52),rgba(74,4,80,.40)),url(img/priere-violet-flou.webp)}
+.m-violet .verre::after{border-color:rgba(255,236,255,.66) rgba(255,220,255,.32) rgba(255,220,255,.18) rgba(255,220,255,.32)}
+.grain{position:absolute;z-index:-1;inset:0;opacity:.5;mix-blend-mode:overlay;background-size:128px 128px}
+.tt{font-size:58px;line-height:.86;letter-spacing:-.012em;margin-bottom:17px}
+.tt .cap{display:inline-flex;vertical-align:-3px;align-items:center;justify-content:center;width:104px;height:44px;border-radius:22px;margin-left:9px}
+.m-nuit .cap{background:#F1F5FF}.m-violet .cap{background:#FBEFFD}
+/* champs */
+.ch{position:relative;display:flex;align-items:center;gap:11px;height:54px;border-radius:18px;padding:0 6px 0 15px;margin-top:9px;background:rgba(255,255,255,.10);box-shadow:inset 0 0 0 1px rgba(255,255,255,.24);transition:box-shadow .2s,background .2s;cursor:text}
+.ch>svg{flex:none;opacity:.86}.ch input{flex:1;min-width:0;height:54px;padding:17px 0 0;border:0;outline:0;background:none;color:#fff;font:600 16px/1 Archivo,sans-serif;caret-color:#fff}
+.ch span{position:absolute;left:48px;right:50px;top:0;height:54px;display:flex;align-items:center;font-size:15px;font-weight:550;color:rgba(255,255,255,.88);pointer-events:none;transform-origin:0 50%;transition:transform .18s cubic-bezier(.2,.7,.2,1);white-space:nowrap}
+.ch input:focus~span,.ch input:not(:placeholder-shown)~span{transform:translateY(-12px) scale(.78)}
+.ch:focus-within{background:rgba(255,255,255,.17);box-shadow:inset 0 0 0 1.500px #fff}
+.ch.non{box-shadow:inset 0 0 0 1.500px #FFC2CF;background:rgba(22,4,34,.42)}.ch.non span{color:#FFE3E9}.oe{width:44px;height:44px;display:grid;place-items:center;flex:none}
+.ch input:-webkit-autofill{-webkit-text-fill-color:#fff;transition:background-color 9999s}
+@keyframes non{25%{transform:translateX(-6px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+.jauge{position:absolute;left:16px;right:16px;bottom:0;height:3px;border-radius:2px;overflow:hidden}.jauge b{display:block;height:100%;width:0;border-radius:2px;background:#fff;transition:width .3s}
+.oubli{display:block;margin:3px 0 5px auto;height:40px;padding:0 6px;font-size:13.500px;font-weight:600}
+.suite{width:100%;height:58px;border-radius:29px;display:flex;align-items:center;justify-content:center;gap:11px;font-weight:900;font-stretch:72%;font-size:21px;letter-spacing:.005em;text-transform:uppercase;line-height:1;transition:transform .14s}
+.suite:active{transform:scale(.975)}.m-nuit .suite{background:#F1F5FF;color:#0B1226}.m-violet .suite{background:#fff;color:#7A0B7F}
+.suite.va{pointer-events:none}.suite.va svg{animation:va .7s infinite alternate cubic-bezier(.4,0,.6,1)}@keyframes va{to{transform:translateX(9px)}}
+.cgu{display:flex;align-items:center;gap:11px;min-height:48px;margin:3px 0 7px;font-size:12.500px;letter-spacing:-.006em;line-height:1.3;font-weight:500;cursor:pointer}.cgu input{position:absolute;opacity:0;width:1px;height:1px}
+.cgu i{width:24px;height:24px;border-radius:8px;flex:none;display:grid;place-items:center;box-shadow:inset 0 0 0 1.500px rgba(255,255,255,.8);color:transparent}.cgu input:checked+i{background:#fff;color:#7A0B7F}.cgu input:focus-visible+i{outline:2px solid #fff;outline-offset:2px}.cgu.non i{box-shadow:inset 0 0 0 2px #FFC2CF}.cgu b{font-weight:650;text-decoration:underline;text-underline-offset:2px}
+.aide{font-size:14.500px;line-height:1.4;font-weight:500;margin:-6px 0 6px;color:rgba(255,255,255,.92)}
+.code{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-top:4px}.code input{width:100%;height:56px;border:0;outline:0;border-radius:15px;background:rgba(255,255,255,.10);box-shadow:inset 0 0 0 1px rgba(255,255,255,.24);color:#fff;text-align:center;font:900 27px/1 Archivo;font-stretch:62%}.code input:focus{box-shadow:inset 0 0 0 1.500px #fff;background:rgba(255,255,255,.17)}
+.seul{display:block;width:100%;height:46px;text-align:center;font-size:15px;font-weight:620;margin-top:2px}
+/* la vague, la marque et le bouton qui flotte */
+.vague{position:absolute;inset:0;z-index:6;pointer-events:none}
+.marque{position:absolute;z-index:8;left:15px;top:38px;height:40px;display:flex;align-items:center;gap:3px;font-size:29px;pointer-events:none}
+.flotte{position:absolute;z-index:9;right:14px;top:0;height:42px;border-radius:21px;padding:0 18px;background:#fff;color:#0B1226;font-weight:700;font-size:14.500px;line-height:1;white-space:nowrap;touch-action:none}.flotte::after{content:"";position:absolute;inset:-6px}.flotte span{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .2s}
+.deja{position:absolute;z-index:8;left:20px;height:42px;display:flex;align-items:center;font-size:14.500px;font-weight:600;transition:opacity .25s}
+.mont{opacity:0;transform:translateY(26px);transition:opacity .4s,transform .6s cubic-bezier(.2,.7,.2,1)}.mont.on{opacity:1;transform:none}
+/* bienvenue : le verre s'en va, l'image entière apparaît */
+.bv{position:absolute;z-index:12;left:0;right:0;bottom:0;padding:210px 16px 30px;pointer-events:none;opacity:0;transition:opacity .45s}.bv.on{opacity:1;pointer-events:auto}
+#entree[data-monde=nuit] .bv{background:linear-gradient(180deg,rgba(5,7,14,0),rgba(5,7,14,.82) 62%)}#entree[data-monde=violet] .bv{background:linear-gradient(180deg,rgba(38,4,42,0),rgba(38,4,42,.86) 56%,rgba(30,3,33,.94))}
+.bv .geant{white-space:nowrap}.bv .v{font-family:Literata,serif;font-style:italic;font-weight:500;font-size:20px;line-height:1.3;margin-top:16px}.bv .r{font-size:13px;font-weight:600;opacity:.86;margin-top:3px}.bv .suite{margin-top:26px}
+#entree[data-monde=nuit] .bv .suite{background:#F1F5FF;color:#0B1226}#entree[data-monde=violet] .bv .suite{background:#fff;color:#7A0B7F}
+#entree.part .verre,#entree.part .marque,#entree.part .flotte,#entree.part .deja{opacity:0!important;pointer-events:none;transition:opacity .4s,transform .55s}#entree.part .verre{transform:translateY(60px)}
+.blancheur{position:absolute;inset:0;z-index:59;background:#FFFDF8;pointer-events:none}
+@media (prefers-reduced-motion:reduce){#entree *{animation:none!important}}
+/* clavier ouvert : le titre se replie, la carte monte au-dessus des touches */
+#entree.clav .verre{transform:translateY(-264px)}#entree.clav .m-violet .verre{transform:translateY(-214px)}#entree.clav .tt,#entree.clav .oubli{display:none}#entree.clav .m-nuit .suite{margin-top:12px}#entree.clav .flotte,#entree.clav .deja,#entree.clav .vague{opacity:0!important}
+#entree .touches{position:absolute;z-index:10;left:0;right:0;bottom:0}

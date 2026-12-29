@@ -1,0 +1,49 @@
+/* SŌZŌ : le premier style. Crème, grands titres, blocs de couleur, contours fins. Le violet remplace le bordeaux. Seules ces valeurs existent. */
+:root{--papier:#F3EEE5;--blanc:#FCFAF5;--page:#FBF8F1;--sable:#E3D9CA;--encre:#181010;--noir:#181010;--brun:#271211;--gris:#665C54;--violet:#900F95;--orchidee:#BF70D7;--prune:#390B3E;--lilas:#CDB5EA;--tilleul:#D5E37F;--or:#EBB93F;--t:1.5px;--marge:16px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{width:360px;height:820px;overflow:hidden;font:500 15px/1.4 Archivo,sans-serif;color:var(--encre);background:var(--papier);-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit;letter-spacing:inherit}svg{display:block}input{font:inherit;color:inherit}
+.ecran{position:relative;width:360px;height:820px;overflow:clip;background:var(--papier)}.ecran,.ecran *{-webkit-user-drag:none}
+.vue{position:absolute;inset:0;background:var(--papier);overflow:clip;visibility:hidden}.vue.on{visibility:visible}
+.def{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none}.def::-webkit-scrollbar{display:none}
+.geant{font-weight:900;font-stretch:62%;text-transform:uppercase;line-height:.87;letter-spacing:-.014em;word-spacing:.07em}
+.lit{font-family:Literata,serif;font-weight:600;letter-spacing:-.012em;line-height:1.14}
+.etq{font-weight:700;font-stretch:108%;text-transform:uppercase;font-size:11px;letter-spacing:.035em;line-height:1}
+.pt{font-size:13px;line-height:1.35;color:var(--gris)}
+.etat{position:absolute;z-index:60;left:0;right:0;top:0;height:36px;padding:0 20px;display:flex;justify-content:space-between;align-items:center;font-weight:650;font-size:14px;pointer-events:none;transition:color .25s}.etat i{display:flex;gap:6px;align-items:center}
+.ph{background-size:cover;background-position:center}
+/* boutons ronds, gélules, grand bouton */
+.rond{width:46px;height:46px;border-radius:50%;border:var(--t) solid var(--encre);display:grid;place-items:center;background:var(--blanc);flex:none;position:relative;transition:transform .14s,background .2s}.rond:active,.bouton:active{transform:scale(.96)}.rond::after{content:"";position:absolute;inset:-3px}
+.rond.v{background:var(--violet);border-color:var(--violet);color:#fff}.rond.l{background:var(--lilas)}.rond.o{background:var(--or)}.rond.nu{background:none}
+.pil{height:46px;border-radius:23px;border:var(--t) solid var(--encre);display:flex;align-items:center;background:var(--blanc);padding:0 4px}.pil>button{height:35px;border-radius:18px;padding:0 14px;font-weight:650;font-size:13.500px;line-height:1;display:flex;align-items:center;position:relative}.pil>button::after{content:"";position:absolute;inset:-6px 0}.pil>.on{background:var(--encre);color:var(--blanc);font-weight:700}
+.bouton{height:54px;border-radius:27px;border:var(--t) solid var(--encre);display:flex;align-items:center;justify-content:center;gap:10px;font-weight:900;font-stretch:72%;text-transform:uppercase;font-size:21px;letter-spacing:.005em;line-height:1;width:100%;transition:transform .14s}
+.bouton.v{background:var(--violet);border-color:var(--violet);color:#fff}.bouton.l{background:var(--lilas)}.bouton.o{background:var(--or)}
+.simple{height:48px;border-radius:24px;border:var(--t) solid var(--encre);display:flex;align-items:center;justify-content:center;font-weight:650;font-size:15px;line-height:1;width:100%}
+/* le trait du O : toutes les progressions */
+.trait{position:relative;height:7px;border-radius:4px;background:rgba(24,16,16,.14)}.trait b{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--violet);transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.statut{display:inline-flex;align-items:center;height:23px;padding:0 9px;border-radius:12px;font-weight:700;font-size:11.500px;line-height:1;white-space:nowrap;color:var(--encre)}
+.brouillon{background:var(--sable)}.encours{background:var(--tilleul)}.terminee{background:var(--or)}.publiee{background:var(--violet);color:#fff}
+/* bandeau de chiffres : il compte et il filtre */
+.chiffres{border:var(--t) solid var(--encre);border-radius:18px;background:var(--blanc);display:flex;overflow:hidden;height:58px}.chiffres>*{flex:1;padding:9px 0;text-align:center;border-left:var(--t) solid var(--encre);transition:background .2s,color .2s}.chiffres>:first-child{border-left:0}.chiffres b{display:block;font-weight:900;font-stretch:62%;font-size:28px;line-height:.9}.chiffres span{display:block;font-size:11px;letter-spacing:-.01em;font-weight:650;line-height:1;margin-top:3px}.chiffres .on{background:var(--encre);color:var(--blanc)}
+/* cartes à contour */
+.carte{position:relative;display:flex;gap:13px;padding:9px;border:var(--t) solid var(--encre);border-radius:20px;background:var(--blanc)}.carte .d{flex:1;min-width:0;padding:4px 0 3px;display:flex;flex-direction:column}.carte .pts{position:absolute;right:2px;top:2px;width:44px;height:44px;display:grid;place-items:center}
+.lignes{border:var(--t) solid var(--encre);border-radius:20px;background:var(--blanc);overflow:hidden}.lignes>*{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:0 16px;border-top:var(--t) solid var(--encre)}.lignes>:first-child{border-top:0}
+/* couvertures */
+.couv{position:relative;container-type:size;aspect-ratio:2/3;overflow:hidden;border-radius:9px;background:var(--sable);flex:none;align-self:flex-start;color:var(--encre)}.couv .im{position:absolute;inset:0;background-size:cover}
+.couv .ti{position:absolute;left:7cqw;right:5cqw;top:7cqw;font-weight:900;font-stretch:62%;text-transform:uppercase;line-height:.88;letter-spacing:-.01em;word-spacing:.07em;font-size:23cqw}
+.couv .vid{position:absolute;left:7cqw;right:7cqw;bottom:6cqw;height:7px;border-radius:4px;background:rgba(252,250,245,.82);box-shadow:0 0 0 2px rgba(24,16,16,.16);overflow:hidden}.couv .vid b{display:block;height:100%;border-radius:4px;background:var(--violet)}
+/* barre des cinq : la pastille noire, la plume au centre, la lumière violette au-dessus de l'onglet choisi */
+.sous{position:absolute;z-index:39;left:0;right:0;bottom:0;height:92px;background:linear-gradient(180deg,transparent,var(--fond,var(--papier)) 56%);pointer-events:none;transition:opacity .25s}
+.cinq{position:absolute;z-index:40;left:12px;right:12px;bottom:14px;height:66px;border-radius:25px;background:var(--noir);color:#CFC5B8;display:grid;grid-template-columns:1fr 1fr 74px 1fr 1fr;padding:0 6px;transition:transform .35s cubic-bezier(.2,.7,.2,1),background .25s}
+.cinq button{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;padding-bottom:10px;font-size:11px;font-weight:600;letter-spacing:-.01em;line-height:1;transition:color .2s}.cinq button svg{transition:transform .3s cubic-bezier(.3,1.5,.5,1)}.cinq .on{color:#fff;font-weight:750}.cinq .on>svg{transform:translateY(1px) scale(1.06)}
+.cinq .mq{position:absolute;left:0;top:0;width:56px;height:66px;margin-left:-28px;transition:transform .42s cubic-bezier(.34,1.32,.5,1),opacity .2s;pointer-events:none;transform:translateX(var(--x))}.cinq .mq::before{content:"";position:absolute;left:14px;top:0;width:28px;height:5px;border-radius:0 0 4px 4px;background:var(--orchidee)}.cinq .mq::after{content:"";position:absolute;left:0;top:5px;width:56px;height:46px;background:linear-gradient(180deg,rgba(191,112,215,.46),rgba(191,112,215,0));clip-path:polygon(25% 0,75% 0,100% 100%,0 100%)}
+.cinq .ec i{position:absolute;top:-21px;width:58px;height:58px;border-radius:50%;background:var(--lilas);display:grid;place-items:center;box-shadow:0 0 0 4px var(--fond,var(--papier));transition:background .25s,box-shadow .25s}.cinq .ec i svg{transform:none!important}.cinq .ec.on i{background:#fff;box-shadow:0 0 0 4px var(--orchidee)}
+.feuille{position:absolute;left:0;right:0;bottom:0;background:var(--papier);border-radius:32px 32px 0 0;z-index:50;color:var(--encre)}.tire{width:44px;height:5px;border-radius:3px;background:var(--encre);margin:12px auto 0}.ombre{position:absolute;inset:0;z-index:48;background:rgba(24,16,16,.5)}
+@keyframes cur{0%,49%{opacity:1}50%,100%{opacity:0}}.cur{animation:cur 1.100s infinite}
+@keyframes mo{from{opacity:0;transform:translateY(6px)}}@keyframes monte{from{transform:translateY(100%)}}.feuille.anime{animation:monte .34s cubic-bezier(.2,.7,.2,1)}
+.avis-app{position:absolute;z-index:70;left:14px;right:14px;bottom:98px;background:var(--noir);color:#fff;border-radius:20px;padding:15px 18px;font-size:15px;line-height:1.4;text-wrap:balance;animation:mo .2s ease-out;pointer-events:none}.avis-app button{pointer-events:auto}
+.verset-i{white-space:nowrap}
+.fant{color:var(--gris)}
+.outil{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.500px;font-weight:650;line-height:1}.outil>span:first-child{width:62px;height:47px;border-radius:15px;border:var(--t) solid var(--encre);background:var(--blanc);display:grid;place-items:center;font-size:20px;font-weight:800;transition:background .2s}.outil.on>span:first-child{background:var(--lilas)}
+#edT h3{font:900 27px/1 Archivo;font-stretch:66%;text-transform:uppercase;margin:.5em 0 .3em}#edT blockquote{border-left:4px solid var(--violet);padding-left:14px;font-style:italic}#edT ul,#edT ol{padding-left:24px}#edT hr{border:0;height:5px;width:46px;border-radius:3px;background:var(--violet);margin:20px auto}
+.fige *,.fige *::before,.fige *::after{transition:none!important}
