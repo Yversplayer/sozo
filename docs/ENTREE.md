@@ -59,7 +59,7 @@ Le logo est fait des trois calques de [logo/calques](logo/calques/), posés l'un
 |---|---|---|
 | Couleurs | noir, bleu nuit, blanc | violet |
 | Image | une croix de lumière, debout sur l'eau | la même croix, tout près |
-| Titre | BON RETOUR | PREMIÈRE FOIS, puis VOTRE MOT DE PASSE |
+| Titre | le salut de la journée (partie 8) | PREMIÈRE FOIS, puis VOTRE MOT DE PASSE |
 | Champs | adresse e-mail, mot de passe | nom ou pseudonyme, adresse e-mail ; puis mot de passe, deux fois, et conditions |
 | Bouton | Se connecter | Suivant, puis Créer mon compte |
 | Vague | en haut, avec « S'inscrire » qui flotte dessus | en bas, avec « Déjà un compte ? » et « Se connecter » |
@@ -118,6 +118,8 @@ Un bouton sous le bouton principal, dans les deux mondes. **Dans l'application, 
 Pour quelqu'un qui vient de se connecter, « BONJOUR NAOMI », selon l'heure, reste une seconde et demie, puis la croix s'ouvre toute seule. Un toucher suffit pour passer plus vite.
 
 ## 8. Le bonjour, à chaque ouverture
+
+**Changé le 30/12 à la demande du propriétaire :** les mots du tableau valent pour la première visite de la journée. Ensuite, c'est « BON RETOUR, NAOMI. », avec « Vos pages vous attendaient. » Le titre de la page de connexion suit la même règle. Le détail est dans [ORGANISATION.md](ORGANISATION.md). La maquette et ses images montrent encore l'ancienne version.
 
 Seulement pour qui est déjà connecté. Une page presque blanche (`#FCFAF5`), le texte noir, rien d'autre.
 

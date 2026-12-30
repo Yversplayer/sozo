@@ -68,7 +68,7 @@ Images : [la planche](maquettes/menu-1-accueil.webp), [en haut](maquettes/neo/ac
 
 - **Longueur : deux écrans et demi au plus** sur le téléphone du propriétaire, avec ou sans lecture en cours (1 918 points pour un écran de 820). Une vitrine, pas un deuxième fil.
 - **Les auteurs** qui écrivent sur ce qui touche la personne passent devant, puis ceux qu'on ne suit pas encore.
-- **Le bonjour** suit l'heure du téléphone : Bonjour de 5 h à midi, Bon après-midi jusqu'à 18 h, puis Bonsoir. Le premier mot du nom seulement ; s'il a moins de trois lettres ou si c'est un article, le nom entier. Trop long, il se termine par « … ». À l'ouverture, il paraît d'abord en grand sur une page blanche, puis se replie ici : [ENTREE.md](ENTREE.md), partie 8.
+- **Le bonjour** suit la journée (demande du 30/12). À la première visite du jour, il suit l'heure du téléphone : Bonjour de 5 h à midi, Bon après-midi jusqu'à 18 h, puis Bonsoir. Aux visites suivantes : Bon retour. Une journée commence à 5 h ; revenir après un quart d'heure ailleurs est une nouvelle visite. La page de connexion, l'ouverture et l'Accueil disent toujours la même chose. Le premier mot du nom seulement ; s'il a moins de trois lettres ou si c'est un article, le nom entier. Trop long, il se termine par « … ». À l'ouverture, il paraît d'abord en grand sur une page blanche, puis se replie ici : [ENTREE.md](ENTREE.md), partie 8.
 - **En haut :** la loupe et la cloche, sur la photo puis dans la barre noire. Un point sur la cloche quand il y a du nouveau.
 - **Première visite :** pas de « Reprendre » ni de bloc vide. La liste « Sur la foi » est un choix de l'équipe.
 - **Un livre qu'on vient de publier** entre dans Nouveautés. Le livre qu'on lit n'y est pas.

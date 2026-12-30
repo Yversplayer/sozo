@@ -6,7 +6,7 @@ Le dépôt est public : aucun secret, aucune faille ici.
 
 ## Où on en est
 
-**Le 30/12/2026, l'application est commencée : dossier [mobile/](../mobile/README.md).** Première étape de [ESPACE-AUTEUR.md](ESPACE-AUTEUR.md), partie 9 : le socle, l'entrée et l'accueil. Écrits, essayés sur le PC (21 essais, cinq tailles d'écran, textes à 200 %), comparés aux images de la maquette. **Installés sur le téléphone du propriétaire le 30/12 à 16 h 59, pas encore approuvés.** L'écran d'inscription y est identique à la maquette. Mesures : ouverture à froid en 0,9 à 2,3 s ; pendant que la vague flotte, 60 images par seconde, 2 en retard sur 122 ; 208 Mo de mémoire. Pas encore vérifiés sur le téléphone : le clavier, la croix qui s'ouvre, l'accueil et son défilement.
+**Le 30/12/2026, l'application est commencée : dossier [mobile/](../mobile/README.md).** Première étape de [ESPACE-AUTEUR.md](ESPACE-AUTEUR.md), partie 9 : le socle, l'entrée et l'accueil. Écrits, essayés sur le PC (23 essais, cinq tailles d'écran, textes à 200 %), comparés aux images de la maquette. **Installés sur le téléphone du propriétaire le 30/12 à 16 h 59, pas encore approuvés.** L'écran d'inscription y est identique à la maquette. Mesures : ouverture à froid en 0,9 à 2,3 s ; pendant que la vague flotte, 60 images par seconde, 2 en retard sur 122 ; 208 Mo de mémoire. Seconde version installée à 17 h 16, avec la plume fine et le salut de la journée : l'accueil et la mémoire du téléphone sont vérifiés dessus (première ouverture « Bon après-midi », la suivante « Bon retour »). Pas encore mesurés sur le téléphone : le clavier et le défilement de l'accueil.
 
 | Écran | État |
 |---|---|
@@ -15,7 +15,7 @@ Le dépôt est public : aucun secret, aucune faille ici.
 | Mon profil | trois boutons seulement : nous écrire, revoir l'introduction, se déconnecter |
 | Inspiration, Plume, Notes | la couleur, le titre, et « Cet écran arrive à une prochaine étape. » |
 
-**Prochaine action :** l'avis du propriétaire, qui l'essaie. Après son oui, l'écran suivant : Inspiration.
+**Prochaine action :** l'avis du propriétaire, qui l'essaie. Son premier avis, le 30/12 : « vraiment, j'adore les résultats », avec deux demandes, faites le même jour : une plume aussi fine que celle du logo, et un salut qui suit la journée. Après son oui, l'écran suivant : Inspiration.
 
 **Volontairement absent de cette version :** « Continuer avec Google » et « Mot de passe oublié » (rien derrière pour l'instant), le vrai compte. L'écran le dit : « Essai : n'écrivez pas votre vrai mot de passe. » Un bouton dont l'écran n'existe pas encore répond « à une prochaine étape ».
 
@@ -42,6 +42,7 @@ Le dépôt est public : aucun secret, aucune faille ici.
 | 28/12/2026 | Style néo-brutaliste pour la page d'accueil et pour toute l'application. Pour l'application, ce style passe avant l'apparence décrite dans REPRISE.md, §2. |
 | 28/12/2026 | Commencer par l'espace Auteur (« Mes œuvres », « Nouvelle œuvre », éditeur de manuscrit) : d'abord la navigation, les composants et les interactions, puis un écran à la fois. |
 | 30/12/2026 | L'entrée et tous les écrans de la maquette sont finis. « Il n'y aura pas de voix », sous aucune forme. Ensuite : « on va passer à Flutter ». |
+| 30/12/2026 | La plume dessinée dans les écrans est celle du logo, plus fine. Le salut change : « Bonjour » (ou l'après-midi, ou le soir) à la première visite de la journée, « Bon retour » ensuite. La maquette montre encore l'ancienne plume : l'application fait foi. |
 | 30/12/2026 | Accord pour télécharger les polices Archivo et Literata, puis pour écrire l'application. |
 | 30/12/2026 | Le propriétaire est aussi l'administrateur du système. L'adresse de contact est réglée. |
 
