@@ -19,7 +19,34 @@ vient de `images/lecteur-livre-rouge.webp` : livre recoloré en violet, fond
 assombri, visage non retouché. Les images de l'entrée (croix, eau, lumière) et
 le logo (`docs/logo/`) ont été dessinés pour SŌZŌ. Polices : Archivo et Literata
 (licence SIL OFL), chargées depuis Google Fonts dans la maquette seulement.
-Livres, auteurs, chiffres et avis des images sont inventés.
+Livres, auteurs, prix, chiffres et avis des images sont inventés, comme les personnes et
+les textes du fil d'Inspiration ; son témoignage porte la mention « Exemple ». Les
+versets sont lus dans `app/bible/`.
+
+**Les citations de personnalités sont vraies**, chacune relue à la source le 29/12/2026.
+Une phrase dont la source n'a pas été trouvée n'est pas utilisée.
+
+| Personne | Œuvre | Relue sur |
+|---|---|---|
+| Augustin | *Les Confessions*, I, 1, traduction Moreau, 1864 | Wikisource |
+| Pascal | *Pensées* | Wikisource |
+| La Fontaine | *Le Lion et le Rat* | Wikisource |
+| Victor Hugo | *Les Châtiments* | Wikisource |
+| Thérèse de Lisieux | *Pourquoi je t'aime, ô Marie !*, mai 1897 | Wikisource |
+| Simone Weil | *La Pesanteur et la Grâce* | Wikisource |
+| Charles de Foucauld | biographie du Vatican, béatification de 2005 | vatican.va |
+| Pape François | *Evangelii gaudium*, n° 86, 2013 : texte protégé, une seule phrase courte, avec sa source | vatican.va |
+
+**Trois portraits**, du domaine public, pris sur Wikimedia Commons (852 Ko en tout, réduits
+ensuite) et passés en deux encres. Le crédit est aussi écrit sur la page de chaque personne.
+
+| Personne | Auteur du portrait | Fichier sur Commons |
+|---|---|---|
+| Augustin | Philippe de Champaigne (1602-1674), LACMA | `Saint Augustine by Philippe de Champaigne.jpg` |
+| Victor Hugo | Étienne Carjat, 1876 | `Victor Hugo by Étienne Carjat 1876 - full.jpg` |
+| Charles de Foucauld | anonyme, vers 1910 | `Charles de Foucauld in hat.jpg` |
+
+Les autres personnalités n'ont pas de portrait : aucun aux droits assez sûrs.
 
 ## Données
 **Catalogue d'exemple de l'application** (`backend/tools/demo.json`, écrit par

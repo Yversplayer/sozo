@@ -1,6 +1,6 @@
 # La lecture : page du livre, lecteur, Mes lectures, reprise
 
-> **Apparence approuvée par le propriétaire le 29/12/2026.** Depuis, « Mes lectures » a changé de menu : elle passe de Profil à **Notes** ([ORGANISATION.md](ORGANISATION.md), partie 6). Les images montrent encore l'ancienne place. La page du livre et le lecteur ne changent pas.
+> **Apparence approuvée par le propriétaire le 29/12/2026.** Depuis, « Mes lectures » a changé de menu : elle est dans **Notes**, sous « Lectures » ([ORGANISATION.md](ORGANISATION.md), partie 6), et les images la montrent à sa place. Le lecteur n'a pas changé. La page du livre a gagné un prix, un partage et la page de son auteur : ces ajouts attendent son accord.
 
 Les couleurs, les caractères et les mouvements sont dans [STYLE.md](STYLE.md). Ce qui se passe avant l'accueil : [ENTREE.md](ENTREE.md). Plan général : [AUDIT-FLUTTER.md](AUDIT-FLUTTER.md), partie 7. État du travail : [JOURNAL-FLUTTER.md](JOURNAL-FLUTTER.md).
 
@@ -10,7 +10,7 @@ Le dépôt est public : aucun secret, aucune faille ici. Le recueil personnel «
 
 - **Page du livre** : la couverture d'abord, seule et presque en plein écran. En glissant, elle devient le fond et le livre se raconte. « Une expérience éditoriale, pas une fiche produit. »
 - **Lecteur** : deux petits boutons, « une interface presque invisible ». Surtout pas un lecteur PDF.
-- **Mes lectures** : en cours, bibliothèque, favoris, terminés, avec une ligne de progression comme sur une vidéo.
+- **Mes lectures** : en cours, enregistrés, favoris, téléchargés, terminés, historique, avec une ligne de progression comme sur une vidéo.
 - **Reprise** : retrouver l'endroit exact, toujours, sur tous ses appareils, même après une coupure.
 - **Vérifier pour de vrai** : « Ne considère pas une fonctionnalité comme terminée simplement parce que son bouton apparaît à l'écran. »
 - **Peu de mots, et pas trop de blanc** : son dernier message. La page de lecture est donc crème au départ ; le blanc reste un choix.
@@ -19,13 +19,33 @@ Le dépôt est public : aucun secret, aucune faille ici. Le recueil personnel «
 
 | Planche | Écrans seuls |
 |---|---|
-| [Lire](maquettes/neo-2-lire.webp) : accueil et page du livre | [accueil](maquettes/neo/accueil.webp), [en descendant](maquettes/neo/accueil-en-descendant.webp), [tout en bas](maquettes/neo/accueil-bas.webp), [première fois](maquettes/neo/accueil-premiere-fois.webp) · [couverture](maquettes/neo/livre-couverture.webp), [transition](maquettes/neo/livre-transition.webp), [présentation](maquettes/neo/livre-presentation.webp), [actions](maquettes/neo/livre-actions.webp), [suite](maquettes/neo/livre-suite.webp) |
+| [Lire](maquettes/neo-2-lire.webp) : accueil et page du livre | [accueil](maquettes/neo/accueil.webp), [en descendant](maquettes/neo/accueil-en-descendant.webp), [tout en bas](maquettes/neo/accueil-bas.webp), [première fois](maquettes/neo/accueil-premiere-fois.webp) · [couverture](maquettes/neo/livre-couverture.webp), [transition](maquettes/neo/livre-transition.webp), [présentation](maquettes/neo/livre-presentation.webp), [actions](maquettes/neo/livre-actions.webp), [suite](maquettes/neo/livre-suite.webp) · [livre payant](maquettes/neo/livre-payant.webp), [acheter](maquettes/neo/livre-acheter.webp), [partager](maquettes/neo/livre-partager.webp), [son propre livre](maquettes/neo/livre-paru.webp) |
 | la même : lecteur | [ouverture](maquettes/neo/lecteur-ouverture.webp), [en lisant](maquettes/neo/lecteur-en-lisant.webp), [le livre](maquettes/neo/lecteur-livre.webp), [sommaire](maquettes/neo/lecteur-sommaire.webp), [réglages](maquettes/neo/lecteur-reglages.webp), [chercher](maquettes/neo/lecteur-chercher.webp), [pages](maquettes/neo/lecteur-pages.webp), [automatique](maquettes/neo/lecteur-auto.webp), [page noire](maquettes/neo/lecteur-noir.webp), [phrase choisie](maquettes/neo/lecteur-phrase.webp) |
-| [Retrouver](maquettes/neo-3-retrouver.webp) | [en cours](maquettes/neo/lectures-en-cours.webp), [bibliothèque](maquettes/neo/lectures-bibliotheque.webp), [favoris](maquettes/neo/lectures-favoris.webp), [terminés](maquettes/neo/lectures-terminees.webp), [première fois](maquettes/neo/lectures-premiere-fois.webp), [mon compte](maquettes/neo/mon-compte.webp) · [reprise](maquettes/neo/lecteur-reprise.webp), [autre téléphone](maquettes/neo/lecteur-autre-telephone.webp), [fin](maquettes/neo/lecteur-fin.webp), [à suivre](maquettes/neo/lecteur-a-suivre.webp) · [notes](maquettes/neo/notes.webp), [rechercher](maquettes/neo/rechercher.webp), [résultats](maquettes/neo/rechercher-resultats.webp) |
+| [Notes](maquettes/menu-4-notes.webp) : Mes lectures | [en cours](maquettes/neo/notes-lectures.webp), [enregistrés](maquettes/neo/notes-enregistres.webp), [terminés](maquettes/neo/notes-termines.webp), [passages gardés](maquettes/neo/notes-gardes.webp), [première fois](maquettes/neo/notes-premiere-fois.webp) · [reprise](maquettes/neo/lecteur-reprise.webp), [autre téléphone](maquettes/neo/lecteur-autre-telephone.webp), [fin](maquettes/neo/lecteur-fin.webp), [à suivre](maquettes/neo/lecteur-a-suivre.webp) |
 
-**La maquette marche pour de vrai** : [neo/source](maquettes/neo/source/). Ouvrir `essayer.html` dans Edge ou Chrome, au doigt ou à la souris. Elle commence à la connexion, comme une première fois, puis garde la position, les réglages et les choix. Un seul livre s'ouvre : « Ce que garde la mer ». Les polices viennent de Google Fonts, donc d'Internet. Le [film](maquettes/neo-film.mp4) et l'[animation](maquettes/neo-parcours.gif) montrent les transitions.
+Les écrans des cinq menus, de la recherche et des pages d'auteurs sont listés dans [ORGANISATION.md](ORGANISATION.md), parties 3 à 12.
 
-Un état précis s'ouvre par l'adresse, à 360 × 820 : `proto.html#neuf&v=lecteur&ch=3&b=8`. Valeurs de `v` : `entree`, `accueil`, `livre`, `lecteur`, `profil`, `ecrire`, `nouvelle`, `editeur`, `apercu`, `notes`, `rechercher`. `neuf` efface la mémoire, `ex` pose une lecture à 30 %, `vide` montre la première fois, `s=` fait défiler.
+**La maquette marche pour de vrai** : [neo/source](maquettes/neo/source/). Ouvrir `essayer.html` dans Edge ou Chrome, au doigt ou à la souris. Elle commence par l'introduction, comme une première fois ; aux ouvertures suivantes, par le bonjour, à l'heure de l'ordinateur. À gauche du téléphone, **Revoir** rejoue l'introduction et les trois bonjours sans rien effacer. Elle garde la position, les réglages et les choix. Tous les livres ont leur page ; un seul s'ouvre à la lecture : « Ce que garde la mer ». Les polices viennent de Google Fonts, donc d'Internet. L'[animation](maquettes/neo-parcours.gif) montre les cinq menus en mouvement.
+
+Un état précis s'ouvre par l'adresse, à 360 × 820 : `proto.html#neuf&v=lecteur&ch=3&b=8`. `neuf` efface la mémoire, `ex` pose une lecture à 30 %, `vide` montre la première fois, `s=` fait défiler, `h=` choisit l'heure (10 h 30 sinon, ou l'heure de l'ordinateur avec `vrai`), `ecran=320x568` change de téléphone.
+
+| `v=` | Avec |
+|---|---|
+| `entree` | `m=intro`, `inscription`, `cle` (le mot de passe), `nom`, `oubli`, `code`, `neuf`, `expiree`, `bienvenue`, `retour` ; `rempli=1`, `clav`, `fen` (Google) |
+| `bonjour` | `h=8`, `15`, `21` |
+| `arret` | `m=maj` (version trop ancienne), `panne` (service arrêté), `perdu:t:nadia` (lien mort) |
+| `accueil`, `avis` | |
+| `inspiration` | `de=` et le nom du texte ; `bas=partager`, `signaler`, `histoire` ; `sanstemoin` pour un jour sans témoignage |
+| `rechercher` | `m=auteurs`, `recommandes`, `nouveautes`, `populaires`, `foi` ; `q=` et des mots |
+| `livre`, `auteur` | `x=` et son nom ; pour un livre, `achat` ; pour un auteur, `volet=livres` ou `textes` |
+| `lecteur` | `ch=`, `b=` |
+| `bible` | `t=ancien`, `q=` et une référence ou des mots, `bib=Psaume 23` pour la reprise |
+| `passage` | `x=Jean 3.16`, `pris=16,17` pour des versets touchés |
+| `notes` | `p=ecrits`, `lectures`, `gardes` ; `r=` et la liste |
+| `profil` | `reg=` et le panneau |
+| `ecrire`, `oeuvre`, `nouvelle`, `editeur`, `apercu`, `court`, `pose` | [ESPACE-AUTEUR.md](ESPACE-AUTEUR.md), partie 2 |
+
+Pour les moments difficiles : `lien=https://sozo.example/t/…` (un lien reçu), `sansplume`, `prevue=aube` (parution choisie), `reponse=oui` ou `non` (un texte lu par SŌZŌ), `sansreseau`, `panne` (rien ne répond), `attente` (la forme qui respire).
 
 ## 3. Le parcours
 
@@ -36,12 +56,13 @@ Entrée ── Accueil ── « Reprendre » ───────────�
             │                    « Continuer · 30 % »   ├─ i ── panneau : Livre · Sommaire · Réglages
             └─ « Voir tout » ─┐                         ├─ appui long ── Garder · Noter · Partager · Copier
                               │                         └─ dernière page ── Fin
-Notes ──┬─ Mes lectures : En cours · Bibliothèque · Favoris · Terminés
-        └─ Passages ── Lecteur, à cette phrase
+Notes ──┬─ Lectures : En cours · Enregistrés · Favoris · Téléchargés · Terminés · Historique
+        └─ Gardés ── un passage ── Lecteur, à cette phrase
+Inspiration ── « Dans le livre » ── Lecteur, à cette phrase. Quitter ramène au même texte
 ```
 
 - **Deux touchers au plus entre l'ouverture de l'application et la phrase où l'on s'était arrêté.**
-- Quitter le lecteur ramène là d'où l'on vient, au même endroit : page du livre, accueil, Mes lectures ou Notes.
+- Quitter le lecteur ramène là d'où l'on vient, au même endroit : page du livre, Accueil, Notes, ou le texte d'Inspiration qu'on regardait.
 - Dans une carte de reprise, la couverture ouvre la page du livre ; tout le reste ouvre le texte.
 - Si Android a fermé l'application pendant la lecture, elle rouvre le livre directement quand moins de 30 minutes ont passé. Après, elle rouvre l'accueil, avec le bloc « Reprendre » sous la photo.
 
@@ -50,7 +71,7 @@ Notes ──┬─ Mes lectures : En cours · Bibliothèque · Favoris · Termin
 | `/livre/:slug` | Page du livre |
 | `/livre/:slug/lire` | Lecteur. La position vient du téléphone, pas de l'adresse |
 | `/livre/:slug/lire?page=n` | Lecteur, à une page précise (commentaire, marque-page, notification) |
-| `/notes/lectures` | Mes lectures |
+| `/notes/lectures` | Notes, sur « Lectures » |
 
 **Bouton retour d'Android, dans cet ordre :** il lâche la phrase choisie, ferme le panneau, puis quitte le lecteur. Jamais de question : la place est déjà gardée.
 
@@ -60,25 +81,29 @@ Notes ──┬─ Mes lectures : En cours · Bibliothèque · Favoris · Termin
 
 **En glissant**, la couverture devient floue sous un voile prune et le livre se raconte, dans cet ordre :
 
-1. le titre en géant, l'auteur, « Récit · 300 pages · ★ 4,7 » ;
+1. le titre en géant, l'auteur, « Gratuit » en tilleul ou le prix en or, « Récit · 300 pages · ★ 4,7 » ;
 2. la feuille crème, arrondie de 32 : la description, sans titre au-dessus ;
 3. trois actions à contour : Bibliothèque, Télécharger, J'aime ;
-4. l'auteur, sur un bloc lilas, avec « S'abonner » ;
+4. l'auteur, sur un bloc lilas, avec « Suivre » : toucher son nom ouvre sa page publique ;
 5. une bande de quatre chiffres : pages, chapitres, heures de lecture, note ;
-6. les quatre premiers chapitres, et « Tout voir » ;
+6. les quatre premiers chapitres, et « Voir tout » ;
 7. un avis, sur un bloc tilleul, puis Donner mon avis, Partager ce livre, Signaler ce livre.
 
 La note n'apparaît que s'il y a des avis. Passé 990 de défilement, le haut devient une barre crème avec le titre.
 
-**Le bouton violet** (60 de haut) arrive par le bas dès 260 de défilement et ne quitte plus l'écran : « Lire le livre », puis « Continuer · 30 % », puis « Relire ».
+**Le bouton violet** (60 de haut) arrive par le bas dès 260 de défilement et ne quitte plus l'écran : « Lire le livre », puis « Continuer · 30 % », puis « Relire ». Pour un livre payant qu'on n'a pas : « Acheter · 3 $ ». Sur son propre livre : « Modifier ».
+
+**Un livre payant.** « Acheter » ouvre un panneau : la couverture, le prix, « Payer sur le site ». Aucun paiement dans l'application. Ce modèle attend l'accord du propriétaire ([AUDIT-FLUTTER.md](AUDIT-FLUTTER.md), partie 5).
+
+**Partager** ouvre le même panneau que pour un texte, avec la couverture comme image. **Signaler** demande un motif parmi cinq ([ORGANISATION.md](ORGANISATION.md), partie 10).
 
 | Action | Allumée | Ce qu'elle fait |
 |---|---|---|
 | Favori, le cœur en haut | cœur violet plein | privé, se retrouve dans Favoris |
-| Bibliothèque | fond lilas | c'est le « suivre » d'aujourd'hui : le livre est rangé, et ses nouvelles pages sont annoncées |
+| Bibliothèque | fond lilas | c'est le « suivre » d'aujourd'hui : le livre est rangé dans Notes, « Enregistrés », et ses nouvelles pages sont annoncées |
 | Télécharger | fond tilleul | taille affichée avant, puis « 64 % », puis « Hors connexion » |
 | J'aime | fond violet | compté par SŌZŌ, mais le nombre n'est jamais affiché ; le livre se retrouve aussi dans Favoris |
-| S'abonner | « Vous suivez » | suit l'auteur |
+| Suivre | « Suivi » | suit l'auteur ; ses textes passent devant dans Inspiration, et la cloche prévient de ses livres et de ses textes |
 
 « Favoris » réunit donc « les livres qu'il a aimés ou enregistrés », comme demandé.
 
@@ -102,13 +127,13 @@ La note n'apparaît que s'il y a des avis. Passé 990 de défilement, le haut de
 |---|---|
 | Glisser de haut en bas | le texte suit, sans fin de page ; le chapitre suivant est déjà là |
 | Toucher | montre ou efface les boutons |
-| Appui long | la phrase entière se colore ; quatre gestes : Garder, Noter, Partager, Copier. Des poignées l'agrandissent. Le doigt qui les ouvre ne les referme jamais en se levant, même après un long moment |
-| Mode Pages : glisser, ou toucher un bord | une page, une seule. Un geste de moins de 44 revient en place |
+| Appui long | la phrase entière se colore ; quatre gestes : Garder, Noter, Partager, Copier. Des poignées l'agrandissent. Le menu s'ouvre à côté du doigt, jamais dessous. Le doigt qui l'ouvre ne le referme pas en se levant, et n'appuie sur aucun de ses boutons |
+| Mode Pages : glisser, ou toucher un bord | une page, une seule. Un geste de moins de 44 revient en place ; sous 8, c'est un doigt qui tremble. Deux touchers rapides tournent deux pages. On vise toujours un numéro de page, jamais « là où l'on est, plus une » : la page finit droite, même si on la touche en plein mouvement |
 | Mode Auto : toucher | la pastille revient (−, vitesse, +, pause) ; elle s'endort au bout de 3 secondes |
 | Pincer | change la taille du texte |
 | Glisser le point du trait, en bas | avance dans le livre |
 
-**Revenir après un saut.** Un chapitre du sommaire, un résultat de recherche, un passage touché dans Notes, le point du trait : si le saut dépasse 250 mots, une pastille noire « ↩ Page 90 » propose le retour pendant 12 secondes. On ne perd jamais sa place par curiosité.
+**Revenir après un saut.** Un chapitre du sommaire, un résultat de recherche, un passage touché dans Notes, le point du trait : si le saut dépasse 250 mots, une pastille noire « ↩ Page 90 » propose le retour pendant 12 secondes, comptées depuis le dernier saut. On ne perd jamais sa place par curiosité.
 
 **Garder et Noter.** « Garder » range la phrase dans Notes. « Noter » ouvre un petit panneau avec la phrase et un champ ; la note de la personne se retrouve sous la phrase, dans Notes. Toucher un passage dans Notes rouvre le livre à cette phrase, marquée de violet. « Copier » et « Garder » le disent d'un mot, sans fenêtre.
 
@@ -116,7 +141,7 @@ La note n'apparaît que s'il y a des avis. Passé 990 de défilement, le haut de
 
 Trois parties, sans quitter la page, qui reste visible au-dessus.
 
-- **Livre** : couverture, titre, auteur, genre, date, description. Puis Marquer, Chercher, Écouter.
+- **Livre** : couverture, titre, auteur, genre, date, description. Puis Marquer et Chercher.
 - **Sommaire** : chapitres et leur première page. Le chapitre en cours est lilas, avec « Ici ».
 - **Réglages** : effet immédiat sur la page visible.
 
@@ -139,13 +164,13 @@ Luminosité : sur Android, celle de la fenêtre, sans aucune permission. Sur iPh
 
 ### Le texte
 
-Titres de chapitre (numéro géant violet, titre géant), sous-titres, paragraphes avec retrait, dialogues, citations avec leur source, images bord à bord avec légende, séparations, vers. Les quatre premiers mots d'un chapitre sont en petites capitales. En mode Pages, une image, une citation ou un sous-titre n'est jamais coupé entre deux pages. Un chapitre se termine par une ligne fine et ses commentaires.
+Titres de chapitre (numéro géant violet, titre géant), sous-titres, paragraphes avec retrait, dialogues, citations avec leur source, images bord à bord avec légende, séparations, vers. Les quatre premiers mots d'un chapitre sont en petites capitales. En mode Pages, une image, une citation ou un sous-titre n'est jamais coupé entre deux pages, et la dernière page du livre garde ses marges comme les autres. Un chapitre se termine par une ligne fine et le titre du suivant.
 
 **La fin.** Un bloc violet : « FIN » en géant, « Rangé dans vos lectures terminées. », cinq étoiles d'or pour donner sa note, et « Mes lectures ». Le livre passe tout seul d'En cours à Terminés, et le bas de page dit « Terminé · 300 sur 300 ». Pour un livre qui paraît encore : « À SUIVRE », la date si elle est connue, « Me prévenir » (qui l'ajoute à sa bibliothèque) et « Revenir à mes lectures ».
 
 ### Ce qui ne change pas
 
-Marque-pages, passages et notes, recherche dans le livre, écoute, commentaires en fin de chapitre, partage en image, pages payantes et programmées, filigrane au nom du lecteur et copie limitée à 300 signes sur une page achetée. Le serveur décide toujours de ce qui peut se lire.
+Marque-pages, passages et notes, recherche dans le livre, partage en image, pages payantes et programmées, filigrane au nom du lecteur et copie limitée à 300 signes sur une page achetée. Le serveur décide toujours de ce qui peut se lire. **Aucune voix** : l'application ne lit rien à voix haute, ni livre ni Bible (décision du propriétaire, 30/12) ; le bouton du site reste sur le site. Les commentaires en fin de chapitre restent sur le site aussi ; l'application n'en montre pas (« Pas de commentaires », 29/12).
 
 ### Composants
 
@@ -159,20 +184,21 @@ Marque-pages, passages et notes, recherche dans le livre, écoute, commentaires 
 
 ## 6. Mes lectures
 
-Dans Notes. Tête violette avec le retour et la loupe, titre géant, puis une bande de quatre chiffres qui sert de filtre. La bascule « Lectures | Mon compte » des images disparaît.
+Dans **Notes**, sous « Lectures ». On y arrive aussi en un toucher depuis l'Accueil : « Voir tout », à côté de Reprendre. L'écran noir de Notes, puis six listes en pastilles, chacune avec son nombre.
 
-| Filtre | Contenu |
+| Liste | Contenu |
 |---|---|
 | **En cours** | le dernier livre lu, en grand : couverture, titre, auteur, « 30 % », chapitre, trait, « Continuer ». Les autres en cartes plus petites, avec leur trait et une flèche lilas |
-| **Bibliothèque** | les livres ajoutés ou achetés, en grille de trois. Le trait au bas d'une couverture dit où l'on en est. Quatre tris : Récents, De A à Z, À lire (pas encore commencés), Sur ce téléphone (seulement les livres téléchargés) |
+| **Enregistrés** | les livres ajoutés ou achetés, en grille de trois. Le trait au bas d'une couverture dit où l'on en est. Trois rangements, un toucher pour passer au suivant : Récents, De A à Z, À lire d'abord (pas encore commencés) |
 | **Favoris** | aimés ou mis en favori |
+| **Téléchargés** | ceux qui s'ouvrent sans réseau |
 | **Terminés** | avec leur date |
+| **Historique** | tout ce qu'on a ouvert, du plus récent au plus ancien |
 
-- Ouvert depuis l'accueil par « Voir tout », ou depuis Notes.
-- Un livre entre dans En cours après sa première page lue, pas à la simple ouverture. Appui long pour l'en retirer ; sa position reste gardée.
+- Un livre entre dans En cours après sa première page lue, pas à la simple ouverture. Appui long : Continuer, la page du livre, ou « Retirer d'En cours », avec « Annuler » ([l'image](maquettes/neo/lectures-retirer.webp)). Sa position reste gardée ; il revient dès qu'on le relit.
 - Le temps restant n'apparaît qu'une fois la vitesse de lecture vraiment connue (partie 7).
-- Rien à montrer : « Votre premier livre se rangera ici. » et « Trouver un livre ».
-- Achats, reçus, commentaires et réglages du compte vont dans Mon profil, « Réglages ».
+- Rien à montrer : « Votre premier livre se rangera ici. » et « Trouver un livre ». Chaque liste a sa phrase.
+- Le nombre de livres lus est dans Mon profil, et mène à Terminés. Achats, reçus et ventes restent sur le site.
 
 ## 7. La position : la règle la plus importante
 
@@ -232,7 +258,7 @@ Un téléphone peut être mal réglé. L'application compare son heure à celle 
 | Ne pas écraser une lecture plus récente | non : le dernier envoi gagne, même s'il est ancien | comparer l'heure de lecture ; répondre avec les positions connues |
 | Nombre de mots de chaque page | non | l'ajouter à la fiche du livre |
 | Bibliothèque | oui : `follows` | rien |
-| S'abonner à un auteur | oui : `abonnements` | rien |
+| Suivre un auteur | oui : `abonnements` | rien |
 | Favori | non | table privée |
 | J'aime un livre | non, pour les écrits seulement | table et compteur |
 | Terminé le | non | une date dans `progress` |
@@ -247,12 +273,13 @@ Les nouvelles tables suivent la même protection que `progress` : chacun ne voit
 
 - Un livre ouvert garde déjà le chapitre en cours et le suivant. « Télécharger » garde tout ce qui est lisible, chiffré.
 - Sans réseau, on ouvre, on lit, on change les réglages, on garde une phrase, on quitte et on reprend. Tout part au retour du réseau.
-- Un livre non téléchargé le dit simplement : « Ce chapitre n'est pas sur ce téléphone. » Jamais de page vide.
+- Un livre non téléchargé le dit simplement : « Pas de réseau. Ce livre n'est pas encore sur ce téléphone. », avec « Réessayer » et « Mes livres téléchargés ». Jamais de page vide. Les autres cas : [ORGANISATION.md](ORGANISATION.md), partie 12.
+- « Télécharger en Wi-Fi seulement » se règle dans Mon profil.
 - Les droits sont redemandés dès que le réseau revient. Tout s'efface à la déconnexion.
 
 ## 10. Ce qui a été essayé, et ce qui reste à essayer
 
-La maquette est jouée par un programme, au doigt, dans un vrai moteur de navigateur, à 360 × 820. Au 29/12/2026 : **157 essais au doigt, 14 essais des règles et 5 à la souris, tous réussis.** Pour les relancer, avec Edge et Internet (les caractères en viennent) : `node essai.mjs`, `node regles.mjs` et `node souris.mjs` dans `maquettes/neo/source`.
+La maquette est jouée par un programme, au doigt, dans un vrai moteur de navigateur, à 360 × 820. Au 30/12/2026 : **550 essais au doigt, en 34 histoires, 14 essais des règles et 5 à la souris, tous réussis.** Pour les relancer, avec Edge et Internet (les caractères en viennent) : `node essai.mjs`, `node regles.mjs` et `node souris.mjs` dans `maquettes/neo/source`. Pour aller plus vite, jouer les histoires en trois vagues de trois groupes : `LAMR`, `12NK`, `VGDH`, puis `QWPU`, `EOSX3Z`, `BIJTCFY4`, puis `5`, `6`, `78`. Jamais plus de trois à la fois : l'ordinateur ralentit, et des essais échouent à tort.
 
 Une maquette prouve le dessin, les gestes et les règles. **Elle ne prouve pas l'application** : chaque ligne se refait sur le Redmi.
 
@@ -265,11 +292,23 @@ Une maquette prouve le dessin, les gestes et les règles. **Elle ne prouve pas l
 | Reprise exacte | oui, au même mot | livre de 300 pages, texte corrigé entre-temps, après une mise à jour |
 | Progression | oui | livre qui grandit |
 | Mes lectures | oui | avec 200 livres |
+| Acheter un livre | le panneau seulement ; rien n'est payé | sur le site, puis retour dans l'application |
 | Deux appareils | les règles seulement, avec deux positions simulées | deux vrais téléphones, un sans réseau, une horloge fausse |
-| Hors connexion | **non** | mode avion du début à la fin |
-| Cinq onglets | oui | avec le lecteur d'écran d'Android |
+| Hors connexion | avec une coupure imitée : ouvrir, garder, publier plus tard, réessayer | mode avion du début à la fin |
+| Cinq onglets, chacun à sa place | oui, recherche ouverte comprise | avec le lecteur d'écran d'Android |
+| L'Accueil court, et tous ses chemins | oui | avec de grands caractères |
+| Neuf tailles de téléphone, de 320 × 568 à 430 × 932 | oui | sur de vrais appareils, iPhone compris |
+| Inspiration : défiler sans fin, aimer, garder, partager, signaler, bloquer | oui, avec des textes d'exemple | avec 500 textes et un réseau lent |
+| Écrire un texte court, le garder pour soi ou le publier | oui | avec un vrai compte, et une seconde personne qui le lit |
+| Écrire, publier, corriger et retirer un livre | oui | la même chose, avec le serveur |
+| Un texte refusé, ou lu par une personne avant de paraître | oui, avec quelques règles imitées | avec le vrai serveur : 400, 409, puis la notification |
+| Un texte privé reste privé | oui : absent d'Inspiration, de la recherche et de la page publique | vérifié aussi côté serveur, avec un second compte |
+| D'un seul trait : introduction, compte, écrire, publier, chercher, ouvrir | oui, histoire 7 | la même chose, avec un vrai compte et un second téléphone |
+| Un lien reçu : texte, livre, auteur, verset, ou disparu | oui | ouvert depuis WhatsApp, application fermée puis ouverte |
+| La Bible : chercher, lire, garder un verset | oui, le texte entier | sans réseau, ouverte en moins de 500 ms |
+| Partager une image ou un texte | l'image oui ; l'envoi est simulé | par la fenêtre de partage d'Android |
 
-Dans la maquette, quelques boutons sont dessinés sans être branchés, et le disent quand on les touche : Écouter, Signaler ce livre, la cloche. Trois gestes n'y sont pas : pincer, agrandir une phrase avec ses poignées, glisser le point du trait. « Écrits » et « La Bible » mènent à des écrans qui restent à dessiner.
+Depuis le 30/12, plus aucun bouton de la maquette ne reste sans effet ; « Nous écrire » dit seulement qu'il attend l'adresse de contact. Deux gestes n'y sont pas : pincer, et agrandir une phrase avec ses poignées.
 
 Une fonction n'est terminée que quand sa case de droite est faite. Règle du projet : tout nouveau garde-fou doit être vu échouer quand on retire son code. Ne jamais affaiblir un essai.
 
@@ -293,3 +332,17 @@ L'accueil arrive avec le socle et l'entrée ([ESPACE-AUTEUR.md](ESPACE-AUTEUR.md
 Demandé le 29/12/2026 : « une représentation visuelle du passage ou du chapitre en cours de lecture, comme une séquence de film ». Le propriétaire la place dans la dernière phase, quand les bases sont approuvées. Rien n'est conçu. À régler avant de dessiner : qui fait les images (l'auteur, ou SŌZŌ avec son accord), ce qu'elles coûtent, leur poids sur un téléphone modeste, et le droit de lire sans elles.
 
 Le reste de ce qu'il demande au lecteur est déjà prévu ici : reprise exacte, sauvegarde seule, chapitres, taille, page sombre, marque-pages, passages gardés, téléchargement.
+
+## 13. La Bible
+
+Déjà sur le site ; dessinée et jouable depuis le 30/12/2026. Planche : [La Bible, écrire](maquettes/neo-6-boutons.webp).
+
+Images : [les livres](maquettes/neo/bible.webp), [chercher un mot](maquettes/neo/bible-chercher.webp), [les chapitres](maquettes/neo/bible-chapitres.webp), [un chapitre](maquettes/neo/bible-chapitre.webp), [des versets touchés](maquettes/neo/bible-verset.webp).
+
+- **Le chemin :** la recherche, puis « La Bible ». Écrire « Ps 23 » dans la recherche mène aussi au passage. Un verset gardé dans Notes le rouvre.
+- **Un seul champ :** une référence (« Jean 3.16 », « 1 Co 13:4-7 », les mêmes façons d'écrire que sur le site) ou des mots. Les mots se cherchent dans toute la Bible, sans se soucier des accents ; 40 versets montrés, le nombre total dit.
+- **Nouveau et Ancien Testament,** les livres en grandes lettres, puis leurs chapitres. « Reprendre » ramène au dernier chapitre lu.
+- **Un chapitre** prend la page, la couleur, la police et la taille choisies dans le lecteur. Au bas : le chapitre suivant, d'un livre à l'autre.
+- **Toucher un ou plusieurs versets :** Garder (dans Notes), Écrire (un texte court qui part du verset), Partager (en affiche ou en texte), Copier. La référence suit toujours : « Jean 3.16-17 ».
+- **Le texte :** Louis Segond 1910, domaine public, le même que sur le site, copié par un programme (`extraits.mjs`) et comparé à chaque fois. Une seule retouche : le fichier du site a une espace en trop devant une virgule ou un point dans 579 versets ; elle est ôtée.
+- **Dans l'application :** le texte entier est dans l'application, 1,3 Mo une fois serré. Rien à télécharger, tout marche sans réseau.

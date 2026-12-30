@@ -25,6 +25,7 @@ Un carré entièrement noir, un ovale et une vague violets, une plume de verre b
 | `ios/` | les 15 tailles de l'iPhone et de l'iPad, aux noms attendus par Flutter (`ios/Runner/Assets.xcassets/AppIcon.appiconset/`). Carrés pleins, sans transparence |
 | `android/res/` | à fusionner avec `android/app/src/main/res/` : icône simple, icône en calques, version d'une couleur (icônes à thème d'Android 13) et icône de notification `ic_stat_sozo` |
 | `android/play-store-512.png` | la fiche du Play Store |
+| `calques/` | le même logo en trois images transparentes de 832 × 832. L'introduction de l'application les fait paraître l'une après l'autre. Empilées, `ovale`, puis `vague`, puis `plume` redonnent le logo |
 | `source/` | le dessin et la fabrique : `node fabrique.mjs` refait tout |
 
 ## Les règles

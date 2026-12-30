@@ -6,13 +6,29 @@ Le dépôt est public : aucun secret, aucune faille ici.
 
 ## Où on en est
 
-**Étape 2, mettre en place Flutter : commencée le 28/12/2026.** Les outils sont installés. Une application vide a été construite sur ce PC, installée par le câble et ouverte sur le téléphone le 29/12/2026 à 0 h 02 : toute la chaîne marche. Aucun code de SŌZŌ n'existe encore.
+**Le 30/12/2026, l'application est commencée : dossier [mobile/](../mobile/README.md).** Première étape de [ESPACE-AUTEUR.md](ESPACE-AUTEUR.md), partie 9 : le socle, l'entrée et l'accueil. Écrits, essayés sur le PC (21 essais, cinq tailles d'écran, textes à 200 %), comparés aux images de la maquette. **Installés sur le téléphone du propriétaire le 30/12 à 16 h 59, pas encore approuvés.** L'écran d'inscription y est identique à la maquette. Mesures : ouverture à froid en 0,9 à 2,3 s ; pendant que la vague flotte, 60 images par seconde, 2 en retard sur 122 ; 208 Mo de mémoire. Pas encore vérifiés sur le téléphone : le clavier, la croix qui s'ouvre, l'accueil et son défilement.
 
-**Nouvelle direction, donnée le 28/12/2026 vers 23 h 58 :** toute l'application prend un style néo-brutaliste, et elle commence par l'espace Auteur. La première maquette (bordeaux et or, `maquettes/etape-2-*.png`) n'est pas validée. [FLUTTER-ETAPE-2.md](FLUTTER-ETAPE-2.md) est en attente ; ses parties techniques restent utiles, dont ce que le premier essai sur le téléphone a appris (polices, barre du bas, mesures).
+| Écran | État |
+|---|---|
+| Introduction, connexion, inscription, mot de passe, conditions, bienvenue, croix, bonjour | écrits |
+| Accueil, barre des cinq menus | écrits, avec des livres d'exemple |
+| Mon profil | trois boutons seulement : nous écrire, revoir l'introduction, se déconnecter |
+| Inspiration, Plume, Notes | la couleur, le titre, et « Cet écran arrive à une prochaine étape. » |
 
-**Prochaine action :** attendre le nouveau cahier des charges, `ESPACE-AUTEUR.md`, et ses images, `maquettes/neo-*.png`. La session « Audit de SŌZŌ avant Flutter » les prépare. Après le oui du propriétaire à ces images, écrire l'application dans une session à part, un écran à la fois.
+**Prochaine action :** l'avis du propriétaire, qui l'essaie. Après son oui, l'écran suivant : Inspiration.
 
-**À savoir :** dans le plan, l'atelier venait à l'étape 9, après le compte et le serveur. Passé en premier, il devra d'abord marcher avec des œuvres d'exemple gardées sur le téléphone. L'enregistrement sur le serveur attend toujours l'étape 1, donc la sauvegarde de la base.
+**Volontairement absent de cette version :** « Continuer avec Google » et « Mot de passe oublié » (rien derrière pour l'instant), le vrai compte. L'écran le dit : « Essai : n'écrivez pas votre vrai mot de passe. » Un bouton dont l'écran n'existe pas encore répond « à une prochaine étape ».
+
+**À faire avant de relier l'application au serveur**
+- La liste de mots de « Proposer » doit passer à 2 000 mots au moins.
+- L'inscription demandera le code à 6 chiffres reçu par e-mail, dès l'inscription (choix du propriétaire, 30/12).
+- La session du compte ira dans le coffre du téléphone ; aujourd'hui rien de secret n'est gardé.
+- La petite mémoire (`sozo/telephone`) n'est écrite que pour Android ; il faudra la même pour l'iPhone.
+
+**Ce que ces essais ont appris**
+- Quand le clavier efface le titre, un champ sans clé fixe est recréé et perd ce qu'on écrit. Chaque champ a donc sa clé, et un essai le vérifie.
+- Le câble USB peut se couper sans prévenir (30/12). `adb devices` d'abord ; s'il disparaît, changer de prise. Installer par `adb install -r` : envoyer le fichier par `adb shell pm install-write` l'abîme sous Windows.
+- Une barre système de 47 points (les trois boutons d'Android) remonte la vague, la carte et les menus d'autant.
 
 ## Décisions prises
 
@@ -25,17 +41,19 @@ Le dépôt est public : aucun secret, aucune faille ici.
 | 28/12/2026 | Essais par câble USB sur son Redmi 14C, pas par Wi-Fi. |
 | 28/12/2026 | Style néo-brutaliste pour la page d'accueil et pour toute l'application. Pour l'application, ce style passe avant l'apparence décrite dans REPRISE.md, §2. |
 | 28/12/2026 | Commencer par l'espace Auteur (« Mes œuvres », « Nouvelle œuvre », éditeur de manuscrit) : d'abord la navigation, les composants et les interactions, puis un écran à la fois. |
+| 30/12/2026 | L'entrée et tous les écrans de la maquette sont finis. « Il n'y aura pas de voix », sous aucune forme. Ensuite : « on va passer à Flutter ». |
+| 30/12/2026 | Accord pour télécharger les polices Archivo et Literata, puis pour écrire l'application. |
+| 30/12/2026 | Le propriétaire est aussi l'administrateur du système. L'adresse de contact est réglée. |
 
 ## Décisions à demander, une par une
 
 | Question | Quand |
 |---|---|
-| Les images du nouveau style et de l'espace Auteur lui plaisent-elles ? | Dès qu'elles sont prêtes, avant tout code |
-| Le nouveau style vaut-il aussi pour le site, dont la page d'accueil est figée ? | Avant de toucher au site |
-| Où ranger la sauvegarde chiffrée de la base ? | Avant l'étape 1 |
-| Vendre comment ? (recommandé : lire dans l'application, acheter sur le site) | Avant l'étape 1 |
-| Premier commit et premier envoi sur GitHub | Quand les contrôles automatiques seront prêts, et avant le 21/01/2027 |
-| Nom de domaine et nom de paquet définitifs | Avant l'étape 6 |
+| L'entrée et l'accueil, sur son téléphone : oui, ou quoi changer ? | Maintenant |
+| Vendre comment ? (recommandé : lire dans l'application, acheter sur le site) | Avant de relier les livres au serveur |
+| Combien d'œuvres sans abonnement ? (recommandé : écrire est libre, seules les œuvres publiées comptent) | Avant l'étape Plume |
+| Envoi du travail sur GitHub | Quand il le voudra, et avant le 27/02/2027 |
+| Nom de domaine et nom de paquet définitifs | Avant les boutiques |
 
 Commit, envoi, mise en ligne, compte et paiement se demandent chaque fois.
 
@@ -48,6 +66,7 @@ Commit, envoi, mise en ligne, compte et paiement se demandent chaque fois.
 | NDK (outil Android demandé par Flutter) | 28.2.13676358 | `C:\Users\HP\dev\android-sdk\ndk` | installé, contrôlé |
 | Gradle | 9.5.0 | `C:\Users\HP\dev\gradle` | reçu, contrôlé |
 | Polices Inter et Cormorant Garamond (.ttf, licence OFL) | google/fonts | `C:\Users\HP\dev\telechargements\polices` | reçues, contrôlées |
+| Polices Archivo et Literata (.ttf, licence OFL), celles de l'application | google/fonts | `mobile/assets/polices` | reçues le 30/12, contrôlées |
 | Java | Temurin 25.0.5 | déjà présent | confirmé par la première construction |
 
 Première construction (28/12/2026) : 18 minutes, téléchargements compris. Relancée sans rien changer : 38 secondes. Après un changement : 82 secondes, puis 54 la fois suivante. Fichier APK arm64 de l'application vide : 14 Mo, sans permission Internet. Projet jetable : `C:\Users\HP\dev\essai\mobile`.

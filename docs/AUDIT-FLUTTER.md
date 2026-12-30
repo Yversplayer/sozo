@@ -309,7 +309,7 @@ La dernière colonne donne l'étape du plan. « Site » veut dire que la fonctio
 ### Trois changements qui demandent votre accord
 
 1. **La planche de bande dessinée.** Proposition : ne pas la reprendre pour l'instant. Aucun écran ne permet à un auteur d'en créer, et la liseuse n'affiche que des images d'exemple (`app/lire.js:192`) : c'est une démonstration. Elle reviendra avec un vrai outil d'auteur, si vous la voulez.
-2. **Le bouton de dictée.** Proposition : le remplacer par la dictée du clavier. Les claviers d'Android et d'iPhone dictent déjà dans tous les champs de texte. Le bouton reste sur le site.
+2. **Le bouton de dictée.** Proposition : le remplacer par la dictée du clavier. Les claviers d'Android et d'iPhone dictent déjà dans tous les champs de texte. Le bouton reste sur le site. **Décidé le 30/12 : aucune voix dans l'application**, ni dictée faite par SŌZŌ, ni lecture à voix haute.
 3. **Le bouton « Installer » du site.** Proposition : après la publication, il ouvrira la boutique au lieu d'installer le site.
 
 ---

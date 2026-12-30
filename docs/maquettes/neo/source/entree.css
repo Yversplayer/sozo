@@ -1,20 +1,21 @@
-/* Connexion, Inscription, Bienvenue : deux mondes séparés par une vague. Les images et leurs copies floues sont prêtes d'avance. */
+/* L'introduction, Connexion, Inscription, Bienvenue, le bonjour. Deux mondes séparés par une vague ; les images et leurs copies floues sont prêtes d'avance. */
 #entree{background:#05070E;color:#fff;touch-action:none}
 .monde{position:absolute;inset:0;overflow:hidden}
-.scene{position:absolute;inset:0;background-size:360px 820px;transform-origin:50% 20%}
+.scene{position:absolute;inset:0;background-size:cover;background-position:50% 0;transform-origin:50% 20%}
 .m-nuit .scene{background-image:url(img/priere-nuit.webp)}.m-violet .scene{background-image:url(img/priere-violet.webp)}
+.scene::after{content:"";position:absolute;inset:0;background-size:cover;background-position:50% 0;transform:scale(2.2);transform-origin:50% 0;opacity:0;transition:opacity .25s}.m-nuit .scene::after{background-image:url(img/priere-nuit-flou.webp)}.m-violet .scene::after{background-image:url(img/priere-violet-flou.webp)}.scene.flou::after{opacity:1}   /* voir voiler() */
 .m-violet{clip-path:inset(0 0 100% 0)}
 /* le verre : la copie floue, un voile de couleur, un filet de lumière, un grain */
 .verre{position:absolute;left:14px;right:14px;bottom:14px;border-radius:34px;overflow:hidden;padding:20px 18px 18px;isolation:isolate;transition:transform .55s cubic-bezier(.2,.7,.2,1),opacity .4s}
-.verre::before{content:"";position:absolute;z-index:-2;left:-14px;bottom:-14px;width:360px;height:820px;background-size:360px 820px}
+.verre::before{content:"";position:absolute;z-index:-2;left:-14px;bottom:-14px;width:var(--L);height:var(--H);background-size:cover;background-position:50% 0}
 .verre::after{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;border:1px solid;pointer-events:none}
-.m-nuit .verre::before{background-image:radial-gradient(210px 190px at 180px 436px,rgba(196,218,255,.34),rgba(150,186,255,.12) 55%,transparent),linear-gradient(200deg,rgba(214,230,255,.20),rgba(96,146,255,.20) 46%,rgba(160,190,255,.13)),url(img/priere-nuit-flou.webp)}
+.m-nuit .verre::before{background-image:radial-gradient(210px 190px at 180px 400px,rgba(196,218,255,.34),rgba(150,186,255,.12) 55%,transparent),linear-gradient(200deg,rgba(214,230,255,.20),rgba(96,146,255,.20) 46%,rgba(160,190,255,.13)),url(img/priere-nuit-flou.webp)}
 .m-nuit .verre::after{border-color:rgba(226,238,255,.62) rgba(200,220,255,.30) rgba(200,220,255,.16) rgba(200,220,255,.30)}
-.m-violet .verre{bottom:74px;padding-top:23px}.m-violet .verre::before{bottom:-74px;background-image:radial-gradient(150px 260px at 214px 470px,rgba(74,8,80,.46),rgba(74,8,80,0)),linear-gradient(200deg,rgba(255,232,255,.17),rgba(255,225,255,.03) 50%,rgba(255,225,255,.06)),linear-gradient(rgba(74,4,80,.52),rgba(74,4,80,.40)),url(img/priere-violet-flou.webp)}
+.m-violet .verre{bottom:74px;padding-top:23px}.m-violet .verre::before{bottom:-74px;background-image:radial-gradient(150px 260px at 180px 470px,rgba(74,8,80,.46),rgba(74,8,80,0)),linear-gradient(200deg,rgba(255,232,255,.17),rgba(255,225,255,.03) 50%,rgba(255,225,255,.06)),linear-gradient(rgba(74,4,80,.52),rgba(74,4,80,.40)),url(img/priere-violet-flou.webp)}
 .m-violet .verre::after{border-color:rgba(255,236,255,.66) rgba(255,220,255,.32) rgba(255,220,255,.18) rgba(255,220,255,.32)}
 .grain{position:absolute;z-index:-1;inset:0;opacity:.5;mix-blend-mode:overlay;background-size:128px 128px}
 .tt{font-size:58px;line-height:.86;letter-spacing:-.012em;margin-bottom:17px}
-.tt .cap{display:inline-flex;vertical-align:-3px;align-items:center;justify-content:center;width:104px;height:44px;border-radius:22px;margin-left:9px}
+.tt.long{font-size:47px;line-height:.97}#fIn .tt.long,#fCo[data-k=neuf] .tt.long{font-size:58px;line-height:.86}.tt .cap{display:inline-flex;vertical-align:-3px;align-items:center;justify-content:center;width:104px;height:44px;border-radius:22px;margin-left:9px}
 .m-nuit .cap{background:#F1F5FF}.m-violet .cap{background:#FBEFFD}
 /* champs */
 .ch{position:relative;display:flex;align-items:center;gap:11px;height:54px;border-radius:18px;padding:0 6px 0 15px;margin-top:9px;background:rgba(255,255,255,.10);box-shadow:inset 0 0 0 1px rgba(255,255,255,.24);transition:box-shadow .2s,background .2s;cursor:text}
@@ -26,15 +27,23 @@
 .ch input:-webkit-autofill{-webkit-text-fill-color:#fff;transition:background-color 9999s}
 @keyframes non{25%{transform:translateX(-6px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
 .jauge{position:absolute;left:16px;right:16px;bottom:0;height:3px;border-radius:2px;overflow:hidden}.jauge b{display:block;height:100%;width:0;border-radius:2px;background:#fff;transition:width .3s}
-.oubli{display:block;margin:3px 0 5px auto;height:40px;padding:0 6px;font-size:13.500px;font-weight:600}
+/* créer un mot de passe : « Proposer » tant que le champ est vide, l'œil ensuite ; la coche quand les deux sont pareils */
+.propose{flex:none;height:44px;display:grid;place-items:center;padding:0 5px 0 0}.propose b{height:32px;padding:0 13px;border-radius:16px;display:grid;place-items:center;background:rgba(255,255,255,.17);font-size:13px;font-weight:650;letter-spacing:0}.ch input:placeholder-shown~.oe:has(~.propose),.ch input:not(:placeholder-shown)~.propose{display:none}
+.ch.non .propose{display:none}.pareil{width:26px;height:26px;margin-right:9px;border-radius:50%;flex:none;display:grid;place-items:center;background:#fff;color:#7A0B7F;opacity:0;transform:scale(.4);transition:opacity .16s,transform .3s cubic-bezier(.2,1.5,.4,1)}.egal .pareil{opacity:1;transform:none}.m-nuit .pareil{color:#0B1226}
+.air{height:12px}.rec{position:absolute;z-index:2;right:13px;top:13px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+/* Google : son bouton sombre, aux couleurs qu'il impose. Le « G » est un dessin d'attente ; l'application prendra le fichier officiel. */
+.goo{width:100%;height:52px;margin-top:10px;border-radius:26px;background:#131314;box-shadow:inset 0 0 0 1px #8E918F;color:#E3E3E3;display:flex;align-items:center;justify-content:center;gap:10px;font-size:15px;font-weight:600;letter-spacing:0;transition:transform .14s}.goo:active{transform:scale(.975)}
+.goo i,.fen .g{width:20px;height:20px;background:conic-gradient(#FF4641 0 45deg,#3186FF 46deg 122deg,#0EBC5F 168deg 204deg,#FFCC00 244deg 262deg,#FF4641 304deg);-webkit-mask:var(--gg) center/contain no-repeat;mask:var(--gg) center/contain no-repeat;--gg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 9.500c3.540 0 6.710 1.220 9.210 3.600l6.850-6.850C35.900 2.380 30.470 0 24 0 10.750 0 0 10.750 0 24s10.750 24 24 24c13.300 0 23-9.350 23-23.450 0-1.570-.150-3.090-.380-4.550H24v9.020h12.940c-1.150 5.900-6.100 9.470-12.940 9.470-8 0-14.490-6.490-14.490-14.490S16 9.500 24 9.500z'/%3E%3C/svg%3E")}
+.fen{position:absolute;z-index:80;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;animation:fen .2s}.fen>div{margin:10px;width:100%;border-radius:28px;background:#F4F4F6;color:#1B1B1F;padding:22px 16px 12px;font-size:15px;display:flex;flex-direction:column;align-items:center;animation:monte .3s cubic-bezier(.2,.7,.2,1)}@keyframes fen{from{opacity:0}}@keyframes monte{from{transform:translateY(60px)}}.fen .g{width:26px;height:26px}.fen b{font-weight:650}.fen>div>b{font-size:19px;margin-top:12px}.fen small{font-size:14px;color:#55555C;margin:3px 0 14px}.fen button{width:100%;min-height:48px;text-align:center;border-radius:18px;font-size:15px;font-weight:600}.fen [data-compte]{display:flex;align-items:center;gap:13px;height:66px;padding:0 14px;background:#fff;text-align:left}.fen [data-compte] i{width:40px;height:40px;border-radius:50%;background:#900F95;color:#fff;display:grid;place-items:center;font-size:18px;font-weight:650;font-style:normal}.fen [data-compte] b{display:block;margin-bottom:2px}.fen [data-compte] span{font-size:14px;font-weight:450;color:#55555C;line-height:1.25}.fen [data-compte] b{font-size:15px;color:#1B1B1F}.fen .non{margin-top:6px;color:#44444A}
+.oubli{display:block;margin:1px 0 3px auto;min-height:44px;height:40px;padding:0 6px;font-size:13.500px;font-weight:600}
 .suite{width:100%;height:58px;border-radius:29px;display:flex;align-items:center;justify-content:center;gap:11px;font-weight:900;font-stretch:72%;font-size:21px;letter-spacing:.005em;text-transform:uppercase;line-height:1;transition:transform .14s}
 .suite:active{transform:scale(.975)}.m-nuit .suite{background:#F1F5FF;color:#0B1226}.m-violet .suite{background:#fff;color:#7A0B7F}
 .suite.va{pointer-events:none}.suite.va svg{animation:va .7s infinite alternate cubic-bezier(.4,0,.6,1)}@keyframes va{to{transform:translateX(9px)}}
 .cgu{display:flex;align-items:center;gap:11px;min-height:48px;margin:3px 0 7px;font-size:12.500px;letter-spacing:-.006em;line-height:1.3;font-weight:500;cursor:pointer}.cgu input{position:absolute;opacity:0;width:1px;height:1px}
-.cgu i{width:24px;height:24px;border-radius:8px;flex:none;display:grid;place-items:center;box-shadow:inset 0 0 0 1.500px rgba(255,255,255,.8);color:transparent}.cgu input:checked+i{background:#fff;color:#7A0B7F}.cgu input:focus-visible+i{outline:2px solid #fff;outline-offset:2px}.cgu.non i{box-shadow:inset 0 0 0 2px #FFC2CF}.cgu b{font-weight:650;text-decoration:underline;text-underline-offset:2px}
+.cgu i{width:24px;height:24px;border-radius:8px;flex:none;display:grid;place-items:center;box-shadow:inset 0 0 0 1.500px rgba(255,255,255,.8);color:transparent}.cgu input:checked+i{background:#fff;color:#7A0B7F}.cgu input:focus-visible+i{outline:2px solid #fff;outline-offset:2px}.cgu b::after{content:"";position:absolute;inset:-14px -3px}.cgu.non i{box-shadow:inset 0 0 0 2px #FFC2CF}.cgu b{position:relative;font-weight:650;text-decoration:underline;text-underline-offset:2px}
 .aide{font-size:14.500px;line-height:1.4;font-weight:500;margin:-6px 0 6px;color:rgba(255,255,255,.92)}
 .code{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-top:4px}.code input{width:100%;height:56px;border:0;outline:0;border-radius:15px;background:rgba(255,255,255,.10);box-shadow:inset 0 0 0 1px rgba(255,255,255,.24);color:#fff;text-align:center;font:900 27px/1 Archivo;font-stretch:62%}.code input:focus{box-shadow:inset 0 0 0 1.500px #fff;background:rgba(255,255,255,.17)}
-.seul{display:block;width:100%;height:46px;text-align:center;font-size:15px;font-weight:620;margin-top:2px}
+.seuls{display:grid;grid-template-columns:1fr 1fr}.seul{display:block;width:100%;height:46px;text-align:center;font-size:15px;font-weight:620;margin-top:2px}
 /* la vague, la marque et le bouton qui flotte */
 .vague{position:absolute;inset:0;z-index:6;pointer-events:none}
 .marque{position:absolute;z-index:8;left:15px;top:38px;height:40px;display:flex;align-items:center;gap:3px;font-size:29px;pointer-events:none}
@@ -49,6 +58,21 @@
 #entree.part .verre,#entree.part .marque,#entree.part .flotte,#entree.part .deja{opacity:0!important;pointer-events:none;transition:opacity .4s,transform .55s}#entree.part .verre{transform:translateY(60px)}
 .blancheur{position:absolute;inset:0;z-index:59;background:#FFFDF8;pointer-events:none}
 @media (prefers-reduced-motion:reduce){#entree *{animation:none!important}}
+/* très petit téléphone : le titre se fait petit, et le mot SŌZŌ laisse la place au verre de l'inscription */
+@media (max-height:719px){#entree .tt{font-size:48px;margin-bottom:13px}#entree .tt .cap,#entree .tt:not(.long) br{display:none}#entree .tt.long,#entree #fIn .tt.long,#entree #fCo[data-k=neuf] .tt.long{font-size:42px}}
+@media (max-height:619px){#entree .tt{font-size:43px;margin-bottom:11px}#entree .tt.long,#entree #fIn .tt.long,#entree #fCo[data-k=neuf] .tt.long{font-size:36px}#entree[data-monde=violet] .marque,#entree.clav .marque{opacity:0}}
+@media (max-height:619px){#entree.clav .m-violet .verre{padding:11px 18px 12px;transform:translateY(-206px)}#entree.clav .m-violet .suite{height:52px}#entree.clav .m-violet .ch{height:50px;margin-top:7px}#entree.clav .m-violet .cgu{min-height:44px;margin:1px 0 4px}}
+@media (max-width:349px){#entree .ch span{font-size:14px}#entree .propose b{padding:0 10px}}.marque{transition:opacity .25s}
 /* clavier ouvert : le titre se replie, la carte monte au-dessus des touches */
 #entree.clav .verre{transform:translateY(-264px)}#entree.clav .m-violet .verre{transform:translateY(-214px)}#entree.clav .tt,#entree.clav .oubli{display:none}#entree.clav .m-nuit .suite{margin-top:12px}#entree.clav .flotte,#entree.clav .deja,#entree.clav .vague{opacity:0!important}
-#entree .touches{position:absolute;z-index:10;left:0;right:0;bottom:0}
+#entree.clav .goo,#entree.clav .rec{display:none}#entree .touches{position:absolute;z-index:10;left:0;right:0;bottom:0}
+#entree .marque,#entree .deja{pointer-events:none}   /* invisibles ou non, ces deux mots ne prennent jamais le toucher d'un bouton */
+/* l'introduction, tout noir : sous la vague, qui la recouvre en descendant */
+#intro{position:absolute;inset:0;overflow:hidden;background:#000}#intro:empty{display:none}#entree.intro #mNuit{visibility:hidden}#entree.intro .marque,#entree.intro .flotte,#entree.intro .deja{opacity:0!important;pointer-events:none}.flotte{transition:opacity .25s}
+.ilogo{position:absolute;left:50%;top:calc(var(--H)*.375 - 104px);width:208px;height:208px;margin-left:-104px}.ilogo svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.ip{-webkit-mask:linear-gradient(200deg,#000 42%,transparent 58%) 0 0/100% 260%;mask:linear-gradient(200deg,#000 42%,transparent 58%) 0 0/100% 260%}
+#iT{position:absolute;left:16px;right:0;bottom:calc(var(--H)*.115);line-height:1;letter-spacing:-.016em}#iT span,#bjT span{display:block;overflow:hidden;white-space:nowrap}#iT span{height:1.13em;padding-top:.13em;margin-top:-.13em}#iT b,#bjT b{display:block;font-weight:900}
+/* le bonjour à l'ouverture : presque blanc, le texte noir, rien d'autre */
+#bj{position:absolute;z-index:58;inset:0;background:#FCFAF5;color:var(--encre);display:flex;flex-direction:column;justify-content:center;padding:0 16px calc(var(--H)*.05)}#bjT{line-height:1;letter-spacing:-.016em;transform-origin:0 0;align-self:flex-start}#bjT span{height:1.13em;padding-top:.10em;margin:-.10em 0 -.15em}#bj p{margin:16px 0 0 2px;max-width:300px;font-size:20px;line-height:1.36;font-weight:450}
+
+/* avant la première image : tout noir, ou clair si un compte est ouvert (ENTREE.md, partie 1) */
+.av-noir #scene::after,.av-clair #scene::after{content:"";position:absolute;inset:0;z-index:99;background:#000}.av-clair #scene::after{background:#FCFAF5}

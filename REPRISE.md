@@ -295,13 +295,13 @@ Le propriétaire a changé d'ordinateur (Mac → PC Windows, dépôt cloné dans
 - **Pas vérifié** : GitHub lui-même (horaire, `apt-get`, actions officielles), le vrai R2, la vraie base. Le premier *Run workflow* le dira.
 - **Piège** : sur un Windows en français, `pip install -r requirements.txt` s'arrête sur les accents du fichier. Poser `$env:PYTHONUTF8 = '1'` avant.
 
-## 20. L'application Flutter (28 et 29/12/2026) — dessinée, pas encore écrite
+## 20. L'application Flutter (28 au 30/12/2026) — dessinée, commencée
 
 Le 28/12, le propriétaire a décidé de refaire l'application en natif avec Flutter : Android d'abord, iPhone ensuite, sans perdre une fonction. **Le site et le serveur ne changent pas** ; l'identité bordeaux et or (§2) reste celle du site. L'application a son propre style.
 
 | À lire | Ce qu'on y trouve |
 |---|---|
-| [docs/ORGANISATION.md](docs/ORGANISATION.md) | **par où commencer** : les cinq menus (Accueil, Inspiration, Plume, Notes, Mon profil), où va chaque fonction, ce qui manque au serveur |
+| [docs/ORGANISATION.md](docs/ORGANISATION.md) | **par où commencer** : les cinq menus (Accueil, Inspiration, Plume, Notes, Mon profil), les pages d'auteurs, la recherche, le partage, les notifications, le réseau ; où va chaque fonction ; ce qui manque au serveur ; ce qui reste à décider |
 | [docs/STYLE.md](docs/STYLE.md) | l'apparence, approuvée le 29/12 : crème, blocs de couleur, violet et noir |
 | [docs/logo/LISEZ-MOI.md](docs/logo/LISEZ-MOI.md) | le logo officiel, choisi le 29/12, et ses fichiers d'icône |
 | [docs/ENTREE.md](docs/ENTREE.md), [docs/LECTURE.md](docs/LECTURE.md), [docs/ESPACE-AUTEUR.md](docs/ESPACE-AUTEUR.md) | les écrans, un par un |
@@ -309,7 +309,8 @@ Le 28/12, le propriétaire a décidé de refaire l'application en natif avec Flu
 | `docs/JOURNAL-FLUTTER.md` | l'état du développement |
 | [docs/maquettes/neo/source](docs/maquettes/neo/source/) | la maquette qui marche : ouvrir `essayer.html` dans Edge ou Chrome |
 
-- **Fait** : l'audit, le style, le logo, 55 écrans en maquette et leurs essais. Aucun écran n'est encore écrit en Flutter.
-- **Ensuite** : redessiner la maquette avec les cinq menus, un menu à la fois, chacun montré au propriétaire avant le suivant.
+- **Fait** : l'audit, le style, le logo, TOUS les écrans en maquette (156 images) et leurs essais (550 au doigt). **En Flutter, dossier `mobile/`** : l'entrée et l'accueil, écrits et essayés le 30/12 sur le PC, installés sur le téléphone du propriétaire, pas encore approuvés.
+- **Où on en est** : le 30/12, le propriétaire a refusé la voix (« NON, il n'y aura pas de voix »), demandé de finir tous les écrans, puis de passer à Flutter. La voix est retirée ; les derniers écrans sont dessinés et essayés ; la relecture complète est faite. La suite est dans [docs/ORGANISATION.md](docs/ORGANISATION.md), partie 17, « Pour passer à Flutter ».
+- **La maquette copie** la Bible et les textes légaux du site : si `app/bible/` ou `app/cgu.html`, `charte.html`, `confidentialite.html` changent, relancer `node docs/maquettes/neo/source/extraits.mjs`.
 - **Avant de toucher au serveur** : une sauvegarde de la base, relue et restaurée. Celle de nuit est prête, à allumer par le propriétaire (§19).
 - **GitHub** : l'envoi du 29/12/2026 repousse au 27/02/2027 l'arrêt automatique des tâches planifiées (§18 et §19).
