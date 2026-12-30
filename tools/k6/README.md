@@ -19,6 +19,7 @@ cd backend && SOZO_…(mêmes variables) SOZO_SECRET_PROXY=charge-proxy-secret \
 |---|---|
 | `fumee.js` | les bonnes données : page gratuite lisible, payante fermée (402) sans texte, achetée lisible avec filigrane, à venir fermée (403), catalogue sans texte, atelier d'autrui en 404 |
 | `charge.js` | `-e PALIER=N` utilisateurs simultanés (90 % lecteurs, 10 % auteurs) + un flux continu de connexions |
+| `application.js` | ce que l'application Flutter demandera, menu par menu : `-e MODE=fumee` (71 vérifications ; `-e CONTROLE=1` avec le contrôle automatique) ou `-e MODE=charge -e PALIER=N` ; `-e BASE=` accepte plusieurs adresses séparées par des virgules |
 | `paliers.sh` | balaye les paliers et dresse le tableau (`tableau.py`) |
 | `navigateur.js` / `nav.sh` | un VRAI Chrome bridé (bon, 3G, 3G lente, 2G) : temps jusqu'au contenu utile et données téléchargées |
 
@@ -41,3 +42,18 @@ Parcours complet (connexion, Découvrir, livre, 2 pages, puis retour) : 145 s �
 Corrections qui ont produit ces gains : compression gzip, cache durable des fichiers versionnés,
 catalogue sans connexion par auteur, vitrine publique en cache court (15 s), photos réduites
 quand le téléphone annonce une connexion lente ou l'économie de données.
+
+## Résultats du 30/12/2026, routes de l'application (`application.js`)
+
+PC Windows 8 cœurs, tout sur la même machine, 3 processus Flask (gunicorn n'existe pas sous Windows), PostgreSQL 16, connexions gardées ouvertes. Non comparable au 16/10 ni à Render. L'application n'était pas encore reliée au serveur.
+
+| Personnes en même temps | Demandes/s | La moitié en moins de | 95 % en moins de |
+|---|---|---|---|
+| 25 | 21 | 0,02 s | 0,07 s |
+| 50 | 43 | 0,02 s | 0,07 s |
+| 100 (deux passages) | 71 et 80 | 0,06 et 0,03 s | 1,2 et 0,5 s |
+| 200 | 94 | 0,36 s | 4,4 s |
+
+Zéro erreur 500. Pages payantes d'autrui : plus de 3 000 essais ciblés, aucune ouverte.
+La première recherche dans la Bible après un démarrage prend 1 à 2 s (texte préparé à ce moment-là, dans chaque processus).
+Les connexions répétées d’un même compte finissent par être refusées (429) : entre deux séries rapprochées, changer `-e DECALAGE=` ou refaire la base.

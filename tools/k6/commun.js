@@ -9,7 +9,9 @@ import { Counter } from 'k6/metrics';
 import exec from 'k6/execution';
 
 export const ENV = JSON.parse(open('./env.json'));
-export const BASE = __ENV.BASE || ENV.base;
+// plusieurs adresses, séparées par des virgules : une par processus du serveur (Windows n'a pas gunicorn)
+const BASES = (__ENV.BASE || ENV.base).split(',');
+export const BASE = BASES[__VU % BASES.length];
 const SECRET = __ENV.PROXY || 'charge-proxy-secret';
 export const erreurs500 = new Counter('erreurs_500');
 export const fuites = new Counter('fuites_contenu_protege');
