@@ -1,9 +1,7 @@
-import '../noyau/style/affiche.dart';
 import '../noyau/style/couleurs.dart';
 import '../noyau/style/couverture.dart';
 
-/// Des livres, des auteurs et des pensées d'exemple, inventés pour la maquette.
-/// Ils laisseront la place à ceux du serveur. Seuls la citation de Victor Hugo et le verset sont réels.
+/// Des livres d'exemple, inventés pour la maquette. Ils laisseront la place à ceux du serveur.
 class Livre {
   const Livre(this.titre, this.auteur, this.dessin);
 
@@ -40,44 +38,7 @@ const recommandes = ['jardin', 'veilleuse', 'banc', 'large'];
 const nouveautes = ['mer', 'moissons', 'pere', 'figuier'];
 const populaires = ['aube', 'mer', 'matins', 'figuier'];
 
-class Auteur {
-  const Auteur(this.nom, this.photo, this.x, this.y);
-
-  final String nom, photo;
-  final double x, y;
-}
-
-const auteurs = [
-  Auteur('Nadia Kasongo', 'portrait-boucles', 50, 26),
-  Auteur('Ruth Mbuyi', 'portrait-sourire', 50, 22),
-  Auteur('Samuel Ilunga', 'portrait-bureau', 50, 34),
-  Auteur('Esther Lukusa', 'lectrice-fleurs', 50, 30),
-  Auteur('Joël Tshibangu', 'pere-enfant', 50, 40),
-  Auteur('Élie Kabongo', 'portrait-couloir', 50, 26),
-];
+/// Les auteurs montrés sur l'accueil. Leur nom et leur portrait sont dans textes.dart.
+const auteurs = ['nadia', 'ruth', 'samuel', 'esther', 'joel', 'elie'];
 
 const penseeDuJour = (lignes: ['Ta parole', 'est une lampe', 'à mes pieds'], source: 'Psaume 119.105');
-
-const quelquesMots = [
-  TexteCourt('Pardonner, c’est rendre la clé.', auteur: 'Esther Lukusa', genre: 'Conseil', ton: Ton.tilleul, mise: Mise.mot),
-  TexteCourt('On n’entre pas dans le silence. On s’y assoit.', auteur: 'Samuel Ilunga', genre: 'Pensée', ton: Ton.tilleul, mise: Mise.blocs),
-  TexteCourt(
-    'Ce matin, la lumière est entrée sans frapper.',
-    auteur: 'Esther Lukusa',
-    genre: 'Pensée',
-    ton: Ton.noir,
-    mise: Mise.photo,
-    photo: 'trail-fenetre',
-    y: 74,
-  ),
-  TexteCourt(
-    'Ceux qui vivent, ce sont ceux qui luttent.',
-    auteur: 'Victor Hugo',
-    genre: 'Citation',
-    ton: Ton.brun,
-    mise: Mise.portrait,
-    photo: 'portrait-hugo',
-    y: 14,
-  ),
-  TexteCourt('Demander pourquoi, c’est déjà refuser la nuit.', auteur: 'Joël Tshibangu', genre: 'Pensée', ton: Ton.prune, mise: Mise.mot),
-];

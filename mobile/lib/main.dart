@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'application.dart';
 import 'noyau/etat.dart';
 import 'noyau/memoire.dart';
+import 'noyau/style/couverture.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -18,5 +19,6 @@ Future<void> main() async {
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   const memoire = Memoire();
   final depart = Etat.lu(await memoire.lire());
+  dossierCouvertures = await memoire.dossierCouvertures();
   runApp(ProviderScope(overrides: [departProvider.overrideWithValue(depart), memoireProvider.overrideWithValue(memoire)], child: const ApplicationSozo()));
 }

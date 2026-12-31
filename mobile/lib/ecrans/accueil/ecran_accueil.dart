@@ -4,14 +4,20 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../donnees/exemples.dart';
+import '../../donnees/textes.dart';
 import '../../noyau/etat.dart';
-import '../../noyau/style/affiche.dart';
+import '../../noyau/style/affiche.dart' show composer;
 import '../../noyau/style/couleurs.dart';
 import '../../noyau/style/couverture.dart';
 import '../../noyau/style/elements.dart';
 import '../../noyau/style/icones.dart';
 import '../../noyau/style/marque.dart';
 import '../../noyau/style/textes.dart';
+import '../inspiration/affiche.dart';
+import '../inspiration/fil.dart';
+import '../inspiration/gestes.dart';
+import '../inspiration/petites.dart';
+import '../inspiration/pile.dart';
 
 /// Ce que l'étape d'aujourd'hui ne sait pas encore ouvrir : on le dit, on ne fait pas semblant.
 void bientot(String quoi) => dire('$quoi : à une prochaine étape.');
@@ -20,10 +26,13 @@ void bientot(String quoi) => dire('$quoi : à une prochaine étape.');
 final cleSalut = GlobalKey(debugLabel: 'salut');
 
 class EcranAccueil extends ConsumerStatefulWidget {
-  const EcranAccueil({super.key, required this.defile, required this.versInspiration});
+  const EcranAccueil({super.key, required this.defile, required this.versInspiration, required this.ouvrirPensee});
 
   final ScrollController defile;
   final VoidCallback versInspiration;
+
+  /// La carte dit où elle est : l'affiche grandit à partir de là.
+  final void Function(Rect) ouvrirPensee;
 
   @override
   ConsumerState<EcranAccueil> createState() => _EcranAccueilState();
@@ -36,7 +45,11 @@ class _EcranAccueilState extends ConsumerState<EcranAccueil> {
 
   @override
   Widget build(BuildContext context) {
-    final sur = MediaQuery.viewPaddingOf(context), dh = max(0.0, sur.top - 36);
+    final sur = MediaQuery.viewPaddingOf(context), dh = max(0.0, sur.top - 36), etat = ref.watch(etatProvider);
+    final mots = [
+      for (final id in quelquesMots)
+        if (visible(texteDe(id), etat)) id,
+    ];
     return ColoredBox(
       color: Teintes.papier,
       child: Stack(
@@ -67,15 +80,17 @@ class _EcranAccueilState extends ConsumerState<EcranAccueil> {
                   ),
                   child: _Rangee(_nouveautes ? nouveautes : populaires, key: ValueKey(_nouveautes)),
                 ),
-                _Pensee(widget.versInspiration),
-                _Titre('Quelques mots', widget.versInspiration),
-                _Defilante(
-                  hauteur: 156,
-                  children: [
-                    for (final t in quelquesMots)
-                      Appui(nom: '${t.genre}, ${t.auteur} : ${t.texte}', quand: () => bientot('Inspiration'), child: PetiteAffiche(t)),
-                  ],
-                ),
+                if (visible(pensee, etat)) _Pensee(widget.ouvrirPensee),
+                if (mots.isNotEmpty) ...[
+                  _Titre('Quelques mots', widget.versInspiration),
+                  _Defilante(
+                    hauteur: 156,
+                    children: [
+                      for (final t in mots.map(texteDe))
+                        Appui(nom: '${t.genre}, ${nomDe(t)} : ${t.texte}', quand: () => ouvrirSuite(context, mots, t.id), child: PetiteAffiche(t)),
+                    ],
+                  ),
+                ],
                 SizedBox(height: 112 + sur.bottom),
               ],
             ),
@@ -279,8 +294,7 @@ class _CoeurState extends State<_Coeur> with SingleTickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) => ScaleTransition(
-    scale: TweenSequence([TweenSequenceItem(tween: Tween(begin: 1.0, end: 1.2), weight: 35), TweenSequenceItem(tween: Tween(begin: 1.2, end: 1.0), weight: 65)])
-        .animate(_bat),
+    scale: battement.animate(_bat),
     child: Rond(
       'coeur',
       nom: 'Favori',
@@ -441,7 +455,7 @@ class _Auteurs extends StatelessWidget {
   Widget build(BuildContext context) => _Defilante(
     hauteur: 140,
     children: [
-      for (final a in auteurs)
+      for (final a in auteurs.map((id) => gens[id]!))
         Appui(
           nom: a.nom,
           quand: () => bientot('La page de l’auteur'),
@@ -452,9 +466,7 @@ class _Auteurs extends StatelessWidget {
               height: 140,
               child: Stack(
                 children: [
-                  Positioned.fill(
-                    child: Photo(a.photo, x: a.x, y: a.y),
-                  ),
+                  Positioned.fill(child: Photo.de(a.photo!)),
                   const Positioned.fill(
                     child: DecoratedBox(
                       decoration: BoxDecoration(
@@ -490,42 +502,63 @@ class _Auteurs extends StatelessWidget {
 }
 
 class _Pensee extends StatelessWidget {
-  const _Pensee(this.versInspiration);
+  const _Pensee(this.ouvrir);
 
-  final VoidCallback versInspiration;
+  final void Function(Rect) ouvrir;
 
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.fromLTRB(12, 22, 12, 0),
-    child: Appui(
-      nom: 'Pensée du jour : ${penseeDuJour.lignes.join(' ')}, ${penseeDuJour.source}',
-      quand: versInspiration,
-      enfonce: .98,
-      child: Container(
-        padding: const EdgeInsets.fromLTRB(18, 17, 18, 18),
-        decoration: BoxDecoration(color: Teintes.tilleul, borderRadius: BorderRadius.circular(26)),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    'PENSÉE DU JOUR',
-                    textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.4),
-                    style: etiquette(couleur: Teintes.encre),
+    child: Stack(
+      children: [
+        Builder(
+          builder: (carte) => Appui(
+            nom: 'Pensée du jour : ${penseeDuJour.lignes.join(' ')}, ${penseeDuJour.source}',
+            quand: () {
+              final b = carte.findRenderObject()! as RenderBox;
+              ouvrir(b.localToGlobal(Offset.zero) & b.size);
+            },
+            enfonce: .98,
+            child: Container(
+              padding: const EdgeInsets.fromLTRB(18, 17, 18, 18),
+              decoration: BoxDecoration(color: Teintes.tilleul, borderRadius: BorderRadius.circular(26)),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          'PENSÉE DU JOUR',
+                          textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.4),
+                          style: etiquette(couleur: Teintes.encre),
+                        ),
+                      ),
+                      const Icone('fleche2', taille: 23, trait: 2.2, couleur: Teintes.encre),
+                    ],
                   ),
-                ),
-                const Icone('fleche2', taille: 23, trait: 2.2, couleur: Teintes.encre),
-              ],
+                  const SizedBox(height: 13),
+                  TitreGeant(penseeDuJour.lignes, taille: 45, couleur: Teintes.encre),
+                  const SizedBox(height: 14),
+                  Text(penseeDuJour.source, style: archivo(14, poids: 600, couleur: Teintes.encre, hauteur: 1.2)),
+                ],
+              ),
             ),
-            const SizedBox(height: 13),
-            TitreGeant(penseeDuJour.lignes, taille: 45, couleur: Teintes.encre),
-            const SizedBox(height: 14),
-            Text(penseeDuJour.source, style: archivo(14, poids: 600, couleur: Teintes.encre, hauteur: 1.2)),
-          ],
+          ),
         ),
-      ),
+        Positioned(
+          right: 7,
+          bottom: 4,
+          child: Appui(
+            nom: 'Partager',
+            quand: () => ouvrirPartage(context, pensee),
+            child: const SizedBox.square(
+              dimension: 46,
+              child: Center(child: Icone('export', couleur: Teintes.encre)),
+            ),
+          ),
+        ),
+      ],
     ),
   );
 }

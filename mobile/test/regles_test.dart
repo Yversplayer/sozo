@@ -91,7 +91,7 @@ void main() {
   test('chaque icône se trace dans son cadre', () {
     for (final MapEntry(:key, :value) in icones.entries) {
       final b = tracer(value).getBounds();
-      expect(b.isEmpty, false, reason: key);
+      expect(b.longestSide > 0, true, reason: '$key : un trait plat n’est pas vide');
       expect(const Rect.fromLTRB(-1, -1, 25, 25).contains(b.topLeft) && const Rect.fromLTRB(-1, -1, 25, 25).contains(b.bottomRight), true, reason: '$key $b');
     }
     final p = tracer('M0 0h10v10h-10Z m2 2 l1 1');

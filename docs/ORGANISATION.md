@@ -104,6 +104,8 @@ Un seul fil, qui apprend : une personne suivie pèse 4, un sujet qu'on a gardé 
 - **« Et vous, qu'avez-vous sur le cœur ? »** revient de temps en temps, comme une affiche. Elle ouvre l'écran du texte court.
 - On retrouve sa place en revenant. Toucher l'onglet déjà ouvert remonte en haut.
 
+**Le ton des textes**, demandé par le propriétaire le 30/12/2026 : « des phrases philosophiques qui inspirent tout en ayant une touche de religion et de foi, comme une sorte de témoignage ». Une phrase se comprend **dès la première lecture**, sans avoir à deviner l'intonation. Elle porte une idée entière, et elle touche à Dieu, à la foi ou à la prière. Une jolie image dont on cherche le sens n'entre pas. Les textes de l'application suivent cette règle ; ceux de la maquette sont plus anciens.
+
 **Les citations de personnalités.** Le texte, le nom, qui était la personne, la source, et son portrait quand il est libre de droits. **Une phrase sans source vérifiée n'entre pas.** Dans la maquette : Augustin, Thérèse de Lisieux, Charles de Foucauld, Simone Weil, le pape François, Pascal, Hugo et La Fontaine, chacun vérifié ; les sources sont dans [CREDITS.md](../CREDITS.md). Une phrase attribuée à François de Sales a été écartée : aucune source sûre.
 
 **Le témoignage du jour.** La photo de la personne si elle l'a autorisée, son nom, une phrase, son histoire à ouvrir, et les trois mêmes gestes. **Une vraie personne, son accord écrit et la source, ou rien.** Un jour sans témoignage n'affiche rien. Dans la maquette, il porte la mention « Exemple », jusque sur l'image partagée.

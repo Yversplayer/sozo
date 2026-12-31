@@ -1,5 +1,11 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../donnees/ecriture.dart';
+import '../donnees/manuscrit.dart';
+import '../donnees/moi.dart';
+import '../donnees/notes.dart';
+import '../donnees/oeuvres.dart';
 import 'memoire.dart';
 
 class Compte {
@@ -15,7 +21,20 @@ class Compte {
 }
 
 class Etat {
-  const Etat({this.compte, this.ouvert = false, this.vuIntro = false, this.favoris = const {}, this.jour, this.retour = false});
+  const Etat({
+    this.compte,
+    this.ouvert = false,
+    this.vuIntro = false,
+    this.favoris = const {},
+    this.textes = const {},
+    this.vus = const {},
+    this.jour,
+    this.retour = false,
+    this.oeuvres = const MesOeuvres(),
+    this.notes = const MesNotes(),
+    this.moi = const Moi(),
+    this.ecriture = const Ecriture(),
+  });
 
   factory Etat.lu(Map<String, dynamic> m) {
     final nom = m['nom'], email = m['email'];
@@ -25,7 +44,17 @@ class Etat {
       ouvert: compte != null && m['ouvert'] == true,
       vuIntro: m['vuIntro'] == true,
       favoris: {...?(m['favoris'] as List?)?.whereType<String>()},
+      textes: {
+        if (m['textes'] case final Map<String, dynamic> t)
+          for (final MapEntry(:key, :value) in t.entries)
+            if (value is List) key: {...value.whereType<String>()},
+      },
+      vus: {if (m['vus'] case final List<dynamic> v) ...v.whereType<String>()},
       jour: m['jour'] is String ? m['jour'] as String : null,
+      oeuvres: MesOeuvres.lu(m['oeuvres']),
+      notes: MesNotes.lu(m['notes']),
+      moi: Moi.lu(m['moi']),
+      ecriture: Ecriture.lu(m['ecriture']),
     );
   }
 
@@ -33,19 +62,57 @@ class Etat {
   final bool ouvert, vuIntro;
   final Set<String> favoris;
 
+  /// Les textes d'Inspiration : 'aimes', 'gardes', 'caches' (signalés). Les personnes : 'bloques', 'suivis'. Et 'sujets', ce qui touche.
+  final Map<String, Set<String>> textes;
+
+  /// Ce qui ne se montre ou ne se dit qu'une fois.
+  final Set<String> vus;
+
+  Set<String> liste(String nom) => textes[nom] ?? const {};
+
+  /// Ce qu'on a fait de ses œuvres : copiées, archivées, jetées, triées.
+  final MesOeuvres oeuvres;
+
+  /// Ses textes courts, et ce qu'elle a retiré de Notes.
+  final MesNotes notes;
+  final Moi moi;
+  final Ecriture ecriture;
+
+  /// Les photos qui servent encore. Les autres peuvent partir du téléphone.
+  List<String> get photosPosees => [...oeuvres.photosPosees, ?moi.photo];
+
   /// Le jour de la dernière visite.
   final String? jour;
 
   /// Déjà venu aujourd'hui : on dit « Bon retour », plus « Bonjour ».
   final bool retour;
 
-  Etat avec({Compte? compte, bool? ouvert, bool? vuIntro, Set<String>? favoris, String? jour, bool? retour}) => Etat(
+  Etat avec({
+    Compte? compte,
+    bool? ouvert,
+    bool? vuIntro,
+    Set<String>? favoris,
+    Map<String, Set<String>>? textes,
+    Set<String>? vus,
+    String? jour,
+    bool? retour,
+    MesOeuvres? oeuvres,
+    MesNotes? notes,
+    Moi? moi,
+    Ecriture? ecriture,
+  }) => Etat(
     compte: compte ?? this.compte,
     ouvert: ouvert ?? this.ouvert,
     vuIntro: vuIntro ?? this.vuIntro,
     favoris: favoris ?? this.favoris,
+    textes: textes ?? this.textes,
+    vus: vus ?? this.vus,
     jour: jour ?? this.jour,
     retour: retour ?? this.retour,
+    oeuvres: oeuvres ?? this.oeuvres,
+    notes: notes ?? this.notes,
+    moi: moi ?? this.moi,
+    ecriture: ecriture ?? this.ecriture,
   );
 
   Map<String, dynamic> get aGarder => {
@@ -54,7 +121,15 @@ class Etat {
     'ouvert': ouvert,
     'vuIntro': vuIntro,
     'favoris': [...favoris],
+    'textes': {
+      for (final MapEntry(:key, :value) in textes.entries) key: [...value],
+    },
+    'vus': [...vus],
     'jour': jour,
+    'oeuvres': oeuvres.aGarder,
+    'notes': notes.aGarder,
+    'moi': moi.aGarder,
+    'ecriture': ecriture.aGarder,
   };
 }
 
@@ -95,6 +170,76 @@ class EtatNotifier extends Notifier<Etat> {
   void introVue() => _poser(state.avec(vuIntro: true));
   void ouvrir(Compte c) => _poser(state.avec(compte: c, ouvert: true));
   void fermer() => _poser(state.avec(ouvert: false, retour: true));
+
+  /// Met dans une liste, ou en retire. Vrai si c'est maintenant dedans.
+  bool basculer(String liste, String id) {
+    final l = {...state.liste(liste)}, dedans = l.add(id);
+    if (!dedans) l.remove(id);
+    _poser(state.avec(textes: {...state.textes, liste: l}));
+    return dedans;
+  }
+
+  /// Vrai la première fois seulement.
+  bool premiereFois(String quoi) {
+    if (state.vus.contains(quoi)) return false;
+    _poser(state.avec(vus: {...state.vus, quoi}));
+    return true;
+  }
+
+  /// Tout ce qui était signalé ou bloqué revient.
+  void toutRemontrer() => _poser(state.avec(textes: {...state.textes, 'caches': const {}, 'bloques': const {}}));
+
+  /// Change ce qu'on a fait de ses œuvres, à partir de ce qui est gardé en ce moment.
+  void oeuvres(MesOeuvres Function(MesOeuvres) f) => _poser(state.avec(oeuvres: f(state.oeuvres)));
+
+  /// Copie une œuvre, avec tout ce qui y est écrit. Faux si les textes n'ont pas pu se copier : alors rien n'est créé.
+  Future<bool> dupliquer(Oeuvre o) async {
+    final memoire = ref.read(memoireProvider), quand = ref.read(maintenantProvider)(), id = state.oeuvres.suivante(quand);
+    try {
+      for (final c in state.oeuvres.manuscrits[o.id]?.chapitres ?? const <Chapitre>[]) {
+        if (await memoire.lireTexte(o.id, c.id) case final t?) await memoire.garderTexte(id, c.id, t);
+      }
+    } on PlatformException {
+      return false;
+    }
+    oeuvres((m) => m.copier(o, quand));
+    return true;
+  }
+
+  /// Tous les textes écrits, par œuvre et par rang de chapitre. Un texte qui ne se lit pas est laissé de côté.
+  Future<Map<String, Map<int, String>>> tousLesTextes() async {
+    final memoire = ref.read(memoireProvider), tout = <String, Map<int, String>>{};
+    for (final MapEntry(key: id, value: m) in state.oeuvres.manuscrits.entries.toList()) {
+      for (final (i, c) in m.chapitres.indexed) {
+        try {
+          if (await memoire.lireTexte(id, c.id) case final t?) (tout[id] ??= {})[i] = texteBrut(t);
+        } on PlatformException {
+          continue;
+        } on FormatException {
+          continue;
+        }
+      }
+    }
+    return tout;
+  }
+
+  void notes(MesNotes Function(MesNotes) f) => _poser(state.avec(notes: f(state.notes)));
+  void moi(Moi Function(Moi) f) => _poser(state.avec(moi: f(state.moi)));
+  void compte(Compte c) => _poser(state.avec(compte: c));
+
+  /// Le compte et tout ce qu'il gardait sur ce téléphone, photos comprises.
+  void toutEffacer() {
+    _poser(Etat(vuIntro: true, jour: state.jour, retour: true));
+    ref.read(memoireProvider)
+      ..effacerPhotos()
+      ..effacerTextes();
+  }
+
+  void ecriture(Ecriture Function(Ecriture) f) => _poser(state.avec(ecriture: f(state.ecriture)));
+
+  /// Un chapitre vient d'être gardé : l'œuvre et les mots du jour, en une seule écriture dans le téléphone.
+  void ecrit(MesOeuvres Function(MesOeuvres) o, Ecriture Function(Ecriture) e) => _poser(state.avec(oeuvres: o(state.oeuvres), ecriture: e(state.ecriture)));
+
   void favori(String id) => _poser(state.avec(favoris: state.favoris.contains(id) ? ({...state.favoris}..remove(id)) : {...state.favoris, id}));
 }
 

@@ -299,6 +299,7 @@ class _ChampVerreState extends State<ChampVerre> with SingleTickerProviderStateM
                               child: Semantics(
                                 label: widget.erreur ?? widget.texte,
                                 child: TextField(
+                                  contextMenuBuilder: menuChamp,
                                   controller: widget.valeur,
                                   focusNode: widget.foyer,
                                   obscureText: widget.cache,

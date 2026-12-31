@@ -190,6 +190,23 @@ On ne réécrit pas un moteur de texte riche. Lu sur pub.dev le 29/12/2026 :
 
 Si flutter_quill échoue, refaire avec fleather. Si les deux échouent, revenir voir le propriétaire avec les chiffres.
 
+**Le résultat, le 31/12/2026 : flutter_quill.** Deux passages sur le Redmi 14C, 60 000 signes, en version finale (et non en mode profil).
+
+| | flutter_quill 11.6.0 | fleather 1.28.0 |
+|---|---|---|
+| Ouvrir le chapitre | environ 300 ms | environ 290 ms |
+| Images à temps, frappe simulée (fin, milieu, début) | **57 à 89 %** | 92 à 100 % |
+| Images à temps, lettres envoyées par Android | 96 % | 98 % |
+| Image la plus lente en écrivant | 63 ms | 33 ms |
+| Accents, correction, mot glissé (simulés) | exacts | exacts |
+| Annuler et rétablir : image la plus lente | 443 ms | 231 ms |
+| 300 suites de gestes au hasard, annulées aussitôt (sur le PC) | **aucune panne** | **150 pannes**, et 28 textes faux |
+| Les mêmes, en attendant une demi-seconde avant d'annuler | aucune panne | aucune panne |
+
+fleather range la frappe toutes les demi-secondes : annuler avant abîme le texte ou arrête l'annulation. Il a aussi échoué sur le téléphone, aux deux passages, à 20 000 signes. On pourrait faire attendre le bouton, mais un moteur qui peut perdre du texte ne convient pas ici.
+
+**flutter_quill n'atteint pas les 95 % voulus** en frappe simulée : une lettre sur trois environ arrive une image plus tard. À reprendre dans la vraie page, et à mesurer de nouveau. **Pas encore essayé :** l'écriture glissée et la correction du vrai clavier, à la main ; le passage du clavier aux outils ; « effacer », où une lettre sur deux seulement a été vue partir, chez les deux moteurs.
+
 **Longs manuscrits.** Un seul chapitre est ouvert à la fois. Le nombre de mots des autres chapitres est gardé, pas recompté. Un manuscrit de 300 000 caractères doit donc se comporter comme un texte de 30 000.
 
 Le moteur est caché derrière une seule classe, `MoteurTexte`, pour pouvoir en changer sans refaire l'écran.

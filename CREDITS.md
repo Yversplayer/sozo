@@ -28,11 +28,12 @@ Une phrase dont la source n'a pas été trouvée n'est pas utilisée.
 
 | Personne | Œuvre | Relue sur |
 |---|---|---|
-| Augustin | *Les Confessions*, I, 1, traduction Moreau, 1864 | Wikisource |
-| Pascal | *Pensées* | Wikisource |
+| Augustin | *Les Confessions*, I, 1, traduction Moreau, 1864 (la phrase entière dans l'application) | Wikisource |
+| Pascal | *Pensées* : « Le cœur a ses raisons… » dans la maquette, « C'est le cœur qui sent Dieu… » dans l'application | Wikisource (Hachette, 1871, article 24), le 30/12/2026 |
 | La Fontaine | *Le Lion et le Rat* | Wikisource |
-| Victor Hugo | *Les Châtiments* | Wikisource |
+| Victor Hugo | *Les Châtiments* dans la maquette ; *Les Misérables*, IV, 5, 4, dans l'application | Wikisource, le 30/12/2026 |
 | Thérèse de Lisieux | *Pourquoi je t'aime, ô Marie !*, mai 1897 | Wikisource |
+| Thérèse de Lisieux | *Histoire d'une âme*, chapitre 10, dans l'application | Wikisource, le 30/12/2026 |
 | Simone Weil | *La Pesanteur et la Grâce* | Wikisource |
 | Charles de Foucauld | biographie du Vatican, béatification de 2005 | vatican.va |
 | Pape François | *Evangelii gaudium*, n° 86, 2013 : texte protégé, une seule phrase courte, avec sa source | vatican.va |

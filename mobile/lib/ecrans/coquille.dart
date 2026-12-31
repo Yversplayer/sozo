@@ -1,22 +1,24 @@
-import 'dart:math';
-
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../noyau/etat.dart';
 import '../noyau/style/couleurs.dart';
-import '../noyau/style/couverture.dart';
 import '../noyau/style/elements.dart';
 import '../noyau/style/icones.dart';
 import '../noyau/style/marque.dart';
 import '../noyau/style/textes.dart';
+import '../donnees/textes.dart';
+import '../noyau/style/affiche.dart';
 import 'accueil/ecran_accueil.dart';
+import 'inspiration/affiche.dart';
+import 'inspiration/fil.dart';
+import 'inspiration/pile.dart';
+import 'notes/ecran_notes.dart';
+import 'plume/mes_oeuvres.dart';
+import 'profil/ecran_profil.dart';
 
 const _onglets = [('maison', 'Accueil'), ('citation', 'Inspiration'), ('', 'Plume'), ('note', 'Notes'), ('personne', 'Mon profil')];
-
-/// L'adresse où l'on écrit à SŌZŌ. Donnée à la construction, jamais écrite dans le code public.
-const adresseContact = String.fromEnvironment('SOZO_CONTACT');
 
 /// Les cinq menus, et la barre qui flotte au-dessus d'eux. Chaque menu garde sa place.
 class Coquille extends ConsumerStatefulWidget {
@@ -30,66 +32,151 @@ class Coquille extends ConsumerStatefulWidget {
   ConsumerState<Coquille> createState() => CoquilleState();
 }
 
-class CoquilleState extends ConsumerState<Coquille> {
-  final _defile = ScrollController();
+class CoquilleState extends ConsumerState<Coquille> with SingleTickerProviderStateMixin {
+  /// Un par menu, sauf Inspiration, qui a ses pages.
+  final _defile = [for (var i = 0; i < 5; i++) ScrollController()], _inspiration = GlobalKey<EcranInspirationState>();
+  late final _grandit = AnimationController(vsync: this, duration: const Duration(milliseconds: 400));
   int _ou = 0;
+
+  /// Un menu ne se prépare qu'à sa première visite : l'accueil s'ouvre plus vite.
+  final _vus = {0};
+
+  /// Le texte qu'on regarde : la barre et les signes du téléphone prennent sa couleur.
+  TexteCourt _texte = pensee;
+
+  /// La carte de l'accueil, pendant qu'elle devient la première affiche.
+  Rect? _carte;
 
   @override
   void dispose() {
-    _defile.dispose();
+    for (final d in _defile) {
+      d.dispose();
+    }
+    _grandit.dispose();
     super.dispose();
   }
 
   void aller(int i) {
-    if (i == _ou && i == 0 && _defile.hasClients) {
-      sobre(context) ? _defile.jumpTo(0) : _defile.animateTo(0, duration: const Duration(milliseconds: 420), curve: Courbes.douce);
+    // Toucher le menu déjà ouvert remonte en haut.
+    final d = _defile[i];
+    if (i == _ou && d.hasClients) {
+      sobre(context) ? d.jumpTo(0) : d.animateTo(0, duration: const Duration(milliseconds: 420), curve: Courbes.douce);
     }
-    setState(() => _ou = i);
+    if (i == 1 && _ou == 1) _inspiration.currentState?.enHaut();
+    setState(() {
+      _ou = i;
+      _vus.add(i);
+    });
+  }
+
+  /// La pensée du jour grandit jusqu'à devenir la première affiche d'Inspiration.
+  Future<void> _ouvrirPensee(Rect carte) async {
+    if (_carte != null) return;
+    if (sobre(context) || !visible(pensee, ref.read(etatProvider))) {
+      if (_vus.contains(1)) _inspiration.currentState?.enHaut();
+      return aller(1);
+    }
+    setState(() {
+      _carte = carte;
+      _vus.add(1);
+    });
+    _inspiration.currentState?.surPensee();
+    await _grandit.forward(from: 0);
+    if (!mounted) return;
+    setState(() {
+      _carte = null;
+      _ou = 1;
+    });
   }
 
   @override
-  Widget build(BuildContext context) => PopScope(
-    canPop: _ou == 0,
-    onPopInvokedWithResult: (fait, _) {
-      if (!fait) aller(0);
-    },
-    child: AnnotatedRegion<SystemUiOverlayStyle>(
-      value: signes(hautClair: _ou == 0 || _ou >= 3, basClair: _ou == 3),
-      child: Stack(
-        children: [
-          Positioned.fill(
-            child: IndexedStack(
-              index: _ou,
-              children: [
-                EcranAccueil(defile: _defile, versInspiration: () => aller(1)),
-                const _APreparer(titre: ['Inspiration'], tete: Teintes.tilleul, phrase: 'Un texte par écran, trois gestes.'),
-                const _APreparer(titre: ['Mes', 'Œuvres'], photo: 'trail-ecriture', tete: Teintes.lilas, phrase: 'Vos livres et vos textes courts.'),
-                const _APreparer(titre: ['(Notes)'], tete: Teintes.encre, phrase: 'Ce que vous écrivez, lisez et gardez.', noir: true),
-                _Profil(revoirIntro: widget.revoirIntro),
-              ],
+  Widget build(BuildContext context) {
+    final ici = _carte != null ? 1 : _ou, texte = _carte != null ? pensee : _texte;
+    return PopScope(
+      canPop: _ou == 0,
+      onPopInvokedWithResult: (fait, _) {
+        if (!fait) aller(0);
+      },
+      child: AnnotatedRegion<SystemUiOverlayStyle>(
+        value: signes(hautClair: ici == 1 ? hautFonce(texte) : ici == 0 || ici >= 3, basClair: ici == 1 ? foncee(basDe(texte)) : ici == 3),
+        child: Stack(
+          children: [
+            Positioned.fill(
+              child: IndexedStack(
+                index: _ou,
+                children: [
+                  EcranAccueil(defile: _defile[0], versInspiration: () => aller(1), ouvrirPensee: _ouvrirPensee),
+                  if (_vus.contains(1))
+                    EcranInspiration(
+                      key: _inspiration,
+                      actif: _ou == 1,
+                      penseeVue: _carte != null,
+                      vue: (p) {
+                        if (p.id != _texte.id) setState(() => _texte = p);
+                      },
+                    )
+                  else
+                    const SizedBox(),
+                  if (_vus.contains(2)) EcranOeuvres(defile: _defile[2]) else const SizedBox(),
+                  if (_vus.contains(3)) EcranNotes(defile: _defile[3], aller: aller) else const SizedBox(),
+                  if (_vus.contains(4)) EcranProfil(defile: _defile[4], revoirIntro: widget.revoirIntro, aller: aller) else const SizedBox(),
+                ],
+              ),
             ),
-          ),
-          AnimatedPositioned(
-            duration: Duration(milliseconds: sobre(context) ? 0 : 350),
-            curve: Courbes.douce,
-            left: 0,
-            right: 0,
-            bottom: widget.barre ? 0 : -160,
-            child: BarreOnglets(ou: _ou, aller: aller, fond: _ou == 3 ? Teintes.encre : Teintes.papier),
-          ),
-        ],
+            if (_carte case final carte?)
+              Positioned.fill(
+                child: ExcludeSemantics(
+                  child: AnimatedBuilder(
+                    animation: _grandit,
+                    child: Affiche(pensee, mesures: Mesures.de(context, Cadrage.fil)),
+                    builder: (context, affiche) => ClipPath(clipper: _Grandir(carte, const Cubic(.3, .6, .1, 1).transform(_grandit.value)), child: affiche),
+                  ),
+                ),
+              ),
+            AnimatedPositioned(
+              duration: Duration(milliseconds: sobre(context) ? 0 : 350),
+              curve: Courbes.douce,
+              left: 0,
+              right: 0,
+              bottom: widget.barre ? 0 : -160,
+              child: TweenAnimationBuilder(
+                tween: ColorTween(end: ici == 1 ? basDe(texte) : (ici == 3 ? Teintes.encre : Teintes.papier)),
+                duration: Duration(milliseconds: ici == 1 && !sobre(context) ? 240 : 0),
+                builder: (_, fond, _) => BarreOnglets(ou: ici, aller: aller, fond: fond!, relevee: ici == 3 || ici == 1 && _fondNoir(texte)),
+              ),
+            ),
+          ],
+        ),
       ),
-    ),
-  );
+    );
+  }
+
+  /// Sur du noir ou une photo, la pastille s'éclaircit un peu : sinon elle disparaît.
+  bool _fondNoir(TexteCourt p) => !aUnBloc(p) && (p.surPhoto || p.ton == Ton.noir || p.ton == Ton.brun);
+}
+
+/// Du rectangle de la carte à tout l'écran.
+class _Grandir extends CustomClipper<Path> {
+  const _Grandir(this.carte, this.t);
+
+  final Rect carte;
+  final double t;
+
+  @override
+  Path getClip(Size size) => Path()..addRRect(RRect.fromRectAndRadius(Rect.lerp(carte, Offset.zero & size, t)!, Radius.circular(26 * (1 - t))));
+
+  @override
+  bool shouldReclip(_Grandir o) => o.t != t || o.carte != carte;
 }
 
 /// La pastille noire. La lumière violette glisse d'un onglet à l'autre ; le propriétaire y tient.
 class BarreOnglets extends StatelessWidget {
-  const BarreOnglets({super.key, required this.ou, required this.aller, required this.fond});
+  const BarreOnglets({super.key, required this.ou, required this.aller, required this.fond, this.relevee = false});
 
   final int ou;
   final void Function(int) aller;
   final Color fond;
+  final bool relevee;
 
   @override
   Widget build(BuildContext context) {
@@ -126,7 +213,7 @@ class BarreOnglets extends StatelessWidget {
               bottom: 14 + bas,
               height: 66,
               child: Container(
-                decoration: BoxDecoration(color: ou == 3 ? const Color(0xFF2D2622) : Teintes.encre, borderRadius: BorderRadius.circular(25)),
+                decoration: BoxDecoration(color: relevee ? const Color(0xFF2D2622) : Teintes.encre, borderRadius: BorderRadius.circular(25)),
                 child: Stack(
                   clipBehavior: Clip.none,
                   children: [
@@ -238,136 +325,4 @@ class _Lumiere extends CustomPainter {
 
   @override
   bool shouldRepaint(_Lumiere o) => false;
-}
-
-/// Un menu dont l'écran n'est pas encore construit : sa couleur, son titre, et la vérité.
-class _APreparer extends StatelessWidget {
-  const _APreparer({required this.titre, required this.tete, required this.phrase, this.photo, this.noir = false});
-
-  final List<String> titre;
-  final Color tete;
-  final String phrase;
-  final String? photo;
-  final bool noir;
-
-  @override
-  Widget build(BuildContext context) {
-    final haut = max(36.0, MediaQuery.viewPaddingOf(context).top),
-        l = MediaQuery.sizeOf(context).width,
-        k = min(1.15, l / 360),
-        encre = noir ? Teintes.papier : Teintes.encre;
-    return ColoredBox(
-      color: noir ? Teintes.encre : Teintes.papier,
-      child: ListView(
-        padding: EdgeInsets.zero,
-        children: [
-          Container(
-            padding: EdgeInsets.fromLTRB(marge, haut + 32, marge, 30),
-            decoration: BoxDecoration(
-              color: tete,
-              borderRadius: const BorderRadius.vertical(bottom: Radius.circular(32)),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (photo != null)
-                  Row(
-                    children: [
-                      TitreGeant([titre.first], taille: 79 * k, couleur: encre),
-                      const SizedBox(width: 11),
-                      Expanded(
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(30),
-                          child: SizedBox(height: 60, child: Photo(photo!, x: 64, y: 66)),
-                        ),
-                      ),
-                    ],
-                  ),
-                TitreGeant(photo == null ? titre : titre.sublist(1), taille: 79 * k, couleur: encre),
-              ],
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(marge, 26, marge, 130),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(phrase, style: literata(23, couleur: encre, hauteur: 1.24)),
-                const SizedBox(height: 10),
-                Text('Cet écran arrive à une prochaine étape.', style: archivo(14, couleur: noir ? Teintes.grisBarre : Teintes.gris)),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _Profil extends ConsumerWidget {
-  const _Profil({required this.revoirIntro});
-
-  final VoidCallback revoirIntro;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final compte = ref.watch(etatProvider).compte, haut = max(36.0, MediaQuery.viewPaddingOf(context).top);
-    const blanc = Color(0xFFFFFFFF);
-    return ColoredBox(
-      color: Teintes.papier,
-      child: ListView(
-        padding: EdgeInsets.zero,
-        children: [
-          Container(
-            padding: EdgeInsets.fromLTRB(marge, haut + 32, marge, 30),
-            decoration: const BoxDecoration(
-              color: Teintes.violet,
-              borderRadius: BorderRadius.vertical(bottom: Radius.circular(32)),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                TitreGeant((compte?.nom ?? 'Mon profil').split(RegExp(r'\s+')).take(3).toList(), taille: 79, couleur: blanc),
-                const SizedBox(height: 14),
-                Text(compte?.email ?? '', style: archivo(15, poids: 600, couleur: blanc)),
-              ],
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(marge, 18, marge, 130),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  clipBehavior: Clip.antiAlias,
-                  decoration: BoxDecoration(
-                    color: Teintes.blanc,
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: Teintes.encre, width: contour),
-                  ),
-                  child: Column(
-                    children: [
-                      if (adresseContact.isNotEmpty)
-                        LigneAction(
-                          'courriel',
-                          'Nous écrire',
-                          premiere: true,
-                          quand: () async {
-                            if (!await ref.read(memoireProvider).ecrireA(adresseContact)) dire('Aucune application de courrier sur ce téléphone.');
-                          },
-                        ),
-                      LigneAction('oeil', 'Revoir l’introduction', premiere: adresseContact.isEmpty, quand: revoirIntro),
-                      LigneAction('retour', 'Se déconnecter', quand: () => ref.read(etatProvider.notifier).fermer()),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 16),
-                Text('Version d’essai. Tout reste sur ce téléphone.', style: archivo(14, couleur: Teintes.gris)),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
 }

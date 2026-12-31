@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/widgets.dart';
 
 import 'couleurs.dart';
@@ -71,6 +73,7 @@ class TitreGeant extends StatelessWidget {
     this.hauteur = .87,
     this.entete = true,
     this.alignement = Alignment.centerLeft,
+    this.arrivee,
   });
 
   final List<String> lignes;
@@ -79,6 +82,9 @@ class TitreGeant extends StatelessWidget {
   final double hauteur;
   final bool entete;
   final Alignment alignement;
+
+  /// Les lignes montent l'une après l'autre.
+  final Animation<double>? arrivee;
 
   @override
   Widget build(BuildContext context) {
@@ -100,16 +106,49 @@ class TitreGeant extends StatelessWidget {
               for (final (i, l) in lignes.indexed)
                 Padding(
                   padding: EdgeInsets.only(top: i == 0 ? 0 : e),
-                  child: Text(
-                    l.toUpperCase(),
-                    softWrap: false,
-                    style: geant(taille, couleur: couleur, hauteur: hauteur),
+                  child: Montee(
+                    arrivee,
+                    retard: min(i, 4) * 40,
+                    de: Offset(0, taille * .42),
+                    child: Text(
+                      l.toUpperCase(),
+                      softWrap: false,
+                      style: geant(taille, couleur: couleur, hauteur: hauteur),
+                    ),
                   ),
                 ),
             ],
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Ce qui arrive : un peu plus loin et transparent, puis à sa place. En millièmes de seconde, sur [duree] au total.
+class Montee extends StatelessWidget {
+  const Montee(this.arrivee, {super.key, this.retard = 0, required this.de, required this.child});
+
+  static const duree = 710;
+  final Animation<double>? arrivee;
+  final int retard;
+  final Offset de;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final a = arrivee;
+    if (a == null) return child;
+    return AnimatedBuilder(
+      animation: a,
+      child: child,
+      builder: (_, child) {
+        final t = a.value * duree - retard;
+        return Opacity(
+          opacity: (t / 300).clamp(0, 1),
+          child: Transform.translate(offset: de * (1 - Courbes.douce.transform((t / 550).clamp(0, 1))), child: child),
+        );
+      },
     );
   }
 }

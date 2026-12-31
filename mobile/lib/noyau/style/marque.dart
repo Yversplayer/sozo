@@ -20,21 +20,21 @@ final _tige = tracer(
 
 /// La plume de SŌZŌ, entièrement violette. Couchée dans un titre, debout au centre des onglets.
 class Plume extends StatelessWidget {
-  const Plume(this.largeur, {super.key, this.couchee = false});
+  const Plume(this.largeur, {super.key, this.couchee = false, this.doree = false});
 
   final double largeur;
-  final bool couchee;
+  final bool couchee, doree;
 
   @override
   Widget build(BuildContext context) => ExcludeSemantics(
-    child: CustomPaint(size: Size(largeur, couchee ? largeur * 32 / 70 : largeur), painter: _DessinPlume(couchee)),
+    child: CustomPaint(size: Size(largeur, couchee ? largeur * 32 / 70 : largeur), painter: _DessinPlume(couchee, doree)),
   );
 }
 
 class _DessinPlume extends CustomPainter {
-  const _DessinPlume(this.couchee);
+  const _DessinPlume(this.couchee, this.doree);
 
-  final bool couchee;
+  final bool couchee, doree;
 
   static Paint _degrade(Offset de, Offset vers, Color c, Color d) => Paint()..shader = Gradient.linear(de, vers, [c, d]);
 
@@ -47,13 +47,19 @@ class _DessinPlume extends CustomPainter {
       ..rotate((couchee ? 60 : 8) * pi / 180);
     couchee ? c.translate(-478, -522) : c.translate(-490, -520);
     c
-      ..drawPath(_grandCote, _degrade(const Offset(560, 230), const Offset(560, 700), Teintes.violetVif, Teintes.violetProfond))
-      ..drawPath(_petitCote, _degrade(const Offset(540, 250), const Offset(420, 700), Teintes.orchidee, Teintes.violetMoyen))
-      ..drawPath(_tige, Paint()..color = Teintes.violetNoir);
+      ..drawPath(
+        _grandCote,
+        _degrade(const Offset(560, 230), const Offset(560, 700), doree ? Teintes.or : Teintes.violetVif, doree ? Teintes.orFonce : Teintes.violetProfond),
+      )
+      ..drawPath(
+        _petitCote,
+        _degrade(const Offset(540, 250), const Offset(420, 700), doree ? Teintes.orClair : Teintes.orchidee, doree ? Teintes.or : Teintes.violetMoyen),
+      )
+      ..drawPath(_tige, Paint()..color = doree ? Teintes.orClair : Teintes.violetNoir);
   }
 
   @override
-  bool shouldRepaint(_DessinPlume o) => o.couchee != couchee;
+  bool shouldRepaint(_DessinPlume o) => o.couchee != couchee || o.doree != doree;
 }
 
 /// SŌZŌ en lettres dessinées, dans un repère de 1960 sur 860. Les deux barres des O sont en orchidée.
@@ -74,30 +80,33 @@ void peindreMot(Canvas c, {Color lettres = const Color(0xFFFFFFFF), Color barres
 }
 
 class MotSozo extends StatelessWidget {
-  const MotSozo(this.hauteur, {super.key});
+  const MotSozo(this.hauteur, {super.key, this.lettres = const Color(0xFFFFFFFF), this.barres = Teintes.orchidee});
 
   final double hauteur;
+  final Color lettres, barres;
 
   @override
   Widget build(BuildContext context) => Semantics(
     label: 'SŌZŌ',
-    child: CustomPaint(size: Size(hauteur * 1960 / 860, hauteur), painter: const _Mot()),
+    child: CustomPaint(size: Size(hauteur * 1960 / 860, hauteur), painter: _Mot(lettres, barres)),
   );
 }
 
 class _Mot extends CustomPainter {
-  const _Mot();
+  const _Mot(this.lettres, this.barres);
+
+  final Color lettres, barres;
 
   @override
   void paint(Canvas c, Size s) {
     c
       ..scale(s.height / 860)
       ..translate(0, 20);
-    peindreMot(c);
+    peindreMot(c, lettres: lettres, barres: barres);
   }
 
   @override
-  bool shouldRepaint(_Mot o) => false;
+  bool shouldRepaint(_Mot o) => o.lettres != lettres || o.barres != barres;
 }
 
 /// Sur la photo de l'accueil : SŌZŌ debout, et la lumière violette qui part du Z et descend jusqu'au livre.

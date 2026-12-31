@@ -22,6 +22,8 @@ abstract final class Teintes {
   static const lilas = Color(0xFFCDB5EA);
   static const tilleul = Color(0xFFD5E37F);
   static const or = Color(0xFFEBB93F);
+  static const orClair = Color(0xFFF8E2A2);
+  static const orFonce = Color(0xFF8F6510);
 }
 
 /// L'entrée a ses propres couleurs : la nuit, le violet et la vague bleue.

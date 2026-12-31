@@ -83,128 +83,161 @@ final _gardees = <(String, double, double, double), (List<String>, double)>{};
 
 double max_(double a, double b) => a > b ? a : b;
 
-/// Les couleurs d'une affiche : le fond, la phrase, le bloc du bas et ce qu'on y écrit.
+/// La hauteur que prend une phrase composée.
+double hauteurDe((List<String>, double) a) => hauteurGeant(a.$1) * a.$2;
+
+const _c = Teintes.papier, _e = Teintes.encre, _b = Teintes.blanc;
+
+/// Les couleurs d'une affiche : le fond, ce qui se lit, la phrase, l'accent ; puis le bloc du bas et ce qu'on y écrit.
+/// Les deux encres d'un portrait vont de la plus claire à la plus foncée.
 enum Ton {
-  noir(Teintes.encre, Teintes.papier, Teintes.or, Teintes.encre),
-  prune(Teintes.prune, Color(0xFFCF86E4), Teintes.orchidee, Teintes.encre),
-  brun(Teintes.brun, Teintes.or, Teintes.or, Teintes.encre),
-  tilleul(Teintes.tilleul, Teintes.encre, Teintes.prune, Teintes.papier),
-  lilas(Teintes.lilas, Teintes.prune, Teintes.violet, Teintes.blanc);
+  noir(_e, _c, _c, Teintes.orchidee, Teintes.or, _e, .5, (_c, _e)),
+  prune(Teintes.prune, _c, Color(0xFFCF86E4), Teintes.orchidee, Teintes.orchidee, _e, .45, (_c, Teintes.prune)),
+  brun(Teintes.brun, _c, Teintes.or, Teintes.or, Teintes.or, _e, .45, (Teintes.or, Teintes.brun)),
+  violet(Teintes.violet, _b, _b, Teintes.lilas, Teintes.lilas, _e, .6, (Color(0xFFF0C9F6), Teintes.violet)),
+  creme(_c, _e, Teintes.violet, Teintes.violet, Teintes.violet, _b, .62, (_c, _e)),
+  sable(Teintes.sable, _e, _e, Teintes.violet, Teintes.or, _e, .62, (Teintes.sable, _e)),
+  or(Teintes.or, _e, _e, _e, _e, _c, .66, (Teintes.or, _e)),
+  tilleul(Teintes.tilleul, _e, _e, Teintes.violet, Teintes.prune, _c, .62, (Teintes.tilleul, Teintes.prune)),
+  lilas(Teintes.lilas, _e, Teintes.prune, Teintes.violet, Teintes.violet, _b, .58, (Teintes.lilas, Teintes.prune));
 
-  const Ton(this.fond, this.phrase, this.bloc, this.surBloc);
+  const Ton(this.fond, this.texte, this.phrase, this.accent, this.bloc, this.surBloc, this.force, this.encres);
 
-  final Color fond, phrase, bloc, surBloc;
+  final Color fond, texte, phrase, accent, bloc, surBloc;
+
+  /// La force des filets.
+  final double force;
+  final (Color, Color) encres;
 }
 
-enum Mise { uni, mot, blocs, photo, portrait }
+enum Mise { uni, mot, blocs, page, photo, portrait }
 
 /// Un texte d'Inspiration.
 class TexteCourt {
-  const TexteCourt(this.texte, {required this.auteur, required this.genre, required this.ton, required this.mise, this.photo, this.x = 50, this.y = 50});
+  const TexteCourt({
+    required this.id,
+    required this.de,
+    required this.genre,
+    required this._mise,
+    required this.ton,
+    this.texte = '',
+    this.titre,
+    this.paragraphes,
+    this.vers,
+    this.sujet,
+    this.source,
+    this.livre,
+    this.numero,
+    this.photo,
+    this.qui,
+    this.recit,
+    this.exemple = false,
+    this.invite = false,
+  });
 
-  final String texte, auteur, genre;
+  final String id, de, genre, texte;
+  final Mise _mise;
   final Ton ton;
-  final Mise mise;
-  final String? photo;
-  final double x, y;
+  final String? titre, sujet, source, livre, numero, qui;
+  final List<String>? paragraphes, vers, recit;
+  final Cadre? photo;
+  final bool exemple, invite;
+
+  /// La mise en page qui convient : un texte qui ne s'y prête pas passe seul en Uni ou en Page.
+  Mise get mise {
+    final long = texte.length > 170 || paragraphes != null || vers != null || texte.contains('\n');
+    if (long) return Mise.page;
+    if (_mise == Mise.blocs && deuxTemps(texte) == null) return Mise.uni;
+    if (_mise == Mise.mot && dernierMot(texte) == null) return Mise.uni;
+    return _mise;
+  }
+
+  /// Ce que l'œil retient : deux voisines ne l'ont jamais en commun.
+  Object get couleur => mise == Mise.photo ? Mise.photo : ton;
+  bool get surPhoto => mise == Mise.photo;
+
+  /// Tout ce qui se lit, pour la voix et pour « Copier le texte ».
+  String get corps => recit?.join('\n') ?? vers?.join('\n') ?? paragraphes?.join('\n') ?? texte;
+  String? get chapeau => titre ?? (recit == null ? null : texte);
 }
 
-/// L'affiche en petit, dans une rangée.
-class PetiteAffiche extends StatelessWidget {
-  const PetiteAffiche(this.t, {super.key, this.largeur = 120, this.hauteur = 156});
+/// Deux phrases, ou une phrase coupée par la virgule la plus proche du milieu.
+(String, String)? deuxTemps(String t) {
+  final s = [for (final m in RegExp(r'[^.!?…]+[.!?…]+[»\s]*').allMatches(t)) m[0]!];
+  if (s.length > 1) return (s.sublist(0, s.length - 1).join().trim(), s.last.trim());
+  final v = [for (final m in ', '.allMatches(t)) m.start]..sort((a, b) => (a - t.length / 2).abs().compareTo((b - t.length / 2).abs()));
+  return v.isEmpty ? null : (t.substring(0, v.first + 1), t.substring(v.first + 2));
+}
 
-  final TexteCourt t;
-  final double largeur, hauteur;
+/// Le dernier mot, s'il est assez court pour devenir immense.
+(String, String)? dernierMot(String t) {
+  final m = _mots(t), d = m.removeLast().replaceAll(RegExp(r'[.…]+$'), '').replaceAll(RegExp('\u00A0(?=[!?])'), '');
+  return m.isNotEmpty && d.replaceAll(RegExp(r'[^\p{L}]', unicode: true), '').length <= 8 ? (m.join(' '), d) : null;
+}
 
-  @override
-  Widget build(BuildContext context) {
-    const m = 11.0;
-    final l = largeur - 2 * m, h = hauteur - 2 * m, c = t.ton.phrase;
-    Widget phrase(String s, double l, double h, double max, Color c) {
-      final (lignes, taille) = composer(s, l, h, max);
-      return TitreGeant(lignes, taille: taille, couleur: c, entete: false);
-    }
+/// Un texte à lire, en Literata.
+TextStyle lire(double s, {Color? couleur, bool vers = false}) =>
+    literata(s, poids: vers ? 550 : 500, couleur: couleur, hauteur: vers ? 1.3 : 1.36, espace: -.008);
 
-    final Widget corps;
-    switch (t.mise) {
-      case Mise.blocs:
-        final i = t.texte.lastIndexOf(RegExp(r'(?<=[.!?…]) '));
-        final (lignes, taille) = composer(t.texte.substring(i + 1), l, hauteur * .46, largeur * .3);
-        final hb = hauteurGeant(lignes) * taille + 2 * m;
-        corps = Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.all(m),
-                child: Align(alignment: Alignment.topLeft, child: phrase(t.texte.substring(0, i), l, hauteur - hb - 2 * m, largeur * .3, c)),
-              ),
-            ),
-            Container(
-              color: t.ton.bloc,
-              padding: const EdgeInsets.all(m),
-              child: TitreGeant(lignes, taille: taille, couleur: t.ton.surBloc, entete: false),
-            ),
-          ],
-        );
-      case Mise.mot:
-        final mots = _mots(t.texte), mot = mots.removeLast().replaceAll(RegExp(r'[.…]+$'), '');
-        final s = [largeur * .86, h * .5, (largeur * 1.05 - m) / largeurGeant(mot) * 100].reduce(min);
-        corps = Stack(
-          clipBehavior: Clip.none,
-          children: [
-            Positioned(left: m, top: m, child: phrase(mots.join(' '), l, h - s * 1.02, min(largeur * .36 * .76, s * .62), c)),
-            Positioned(
-              left: m - s * .02,
-              bottom: m + s * .045,
-              child: Text(mot.toUpperCase(), softWrap: false, style: geant(s, couleur: c)),
-            ),
-          ],
-        );
-      case Mise.uni || Mise.photo || Mise.portrait:
-        corps = Padding(
-          padding: const EdgeInsets.all(m),
-          child: Align(alignment: Alignment.topLeft, child: phrase(t.texte, l, h, largeur * .36, t.mise == Mise.photo ? Teintes.papier : c)),
-        );
-    }
-    return MediaQuery.withNoTextScaling(
-      child: ExcludeSemantics(
-        child: Container(
-          width: largeur,
-          height: hauteur,
-          clipBehavior: Clip.antiAlias,
-          decoration: BoxDecoration(color: t.mise == Mise.photo ? Teintes.encre : t.ton.fond, borderRadius: BorderRadius.circular(14)),
-          child: Stack(
-            children: [
-              if (t.mise == Mise.photo) ...[
-                Positioned.fill(
-                  child: Photo(t.photo!, x: t.x, y: t.y),
-                ),
-                const Positioned.fill(
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xB3181010), Color(0x4D181010)]),
-                    ),
-                  ),
-                ),
-              ],
-              // Un portrait en deux encres : la couleur de la phrase, puis celle du fond.
-              if (t.mise == Mise.portrait)
-                Positioned(
-                  left: 0,
-                  right: 0,
-                  bottom: 0,
-                  height: hauteur * .52,
-                  child: ColorFiltered(
-                    colorFilter: ColorFilter.mode(t.ton.fond, BlendMode.lighten),
-                    child: Photo(t.photo!, x: t.x, y: t.y, teinte: t.ton.phrase),
-                  ),
-                ),
-              Positioned.fill(child: corps),
-            ],
-          ),
-        ),
-      ),
-    );
+double _hautLit(List<String> p, double l, double s) {
+  final t = TextPainter(textDirection: TextDirection.ltr);
+  var h = (p.length - 1) * .56 * s;
+  for (final x in p) {
+    t
+      ..text = TextSpan(text: x, style: lire(s))
+      ..layout(maxWidth: l);
+    h += t.height;
   }
+  t.dispose();
+  return h;
+}
+
+/// La phrase dans sa mise en page : tout ce qui se calcule, une seule fois par texte et par taille d'écran.
+class Corps {
+  const Corps({this.geant, this.mot, this.tailleMot = 0, this.paragraphes, this.vers, this.lit = 0});
+
+  factory Corps.de(TexteCourt p, double largeur, double hauteur, double m, double max, {bool petit = false}) {
+    final l = largeur - 2 * m;
+    switch (p.mise) {
+      case Mise.page:
+        if (p.vers case final v?) {
+          final large = v
+              .where((x) => x.isNotEmpty)
+              .map((x) {
+                final t = TextPainter(
+                  text: TextSpan(text: x, style: lire(100, vers: true)),
+                  textDirection: TextDirection.ltr,
+                )..layout();
+                final w = t.width;
+                t.dispose();
+                return w;
+              })
+              .reduce(max_);
+          return Corps(vers: v, lit: ([max * .3, l / large * 98, (hauteur - 8) / (v.length * 1.3)].reduce(min) * 2).floorToDouble() / 2);
+        }
+        final titre = p.titre == null ? null : composer(p.titre!, l, hauteur * .3, max * .62);
+        final h = hauteur - (titre == null ? 2 : hauteurDe(titre) + 15);
+        final q = p.paragraphes ?? [...typo(p.texte).split(RegExp(r'\n+')).where((x) => x.isNotEmpty)];
+        // La plus grande taille qui tient, au demi-point près.
+        var bas = 22, haut = (max * .54).floor();
+        while (bas < haut) {
+          final s = (bas + haut + 1) ~/ 2;
+          _hautLit(q, l, s / 2) <= h ? bas = s : haut = s - 1;
+        }
+        return Corps(geant: titre, paragraphes: q, lit: bas / 2);
+      case Mise.mot:
+        final (r, d) = dernierMot(p.texte)!;
+        final s = [largeur * .86, hauteur * .5, (largeur * 1.05 - m) / largeurGeant(d) * 100].reduce(min);
+        final place = petit ? hauteur - s * 1.02 : min(hauteur - s * .92, hauteur + 26 - s * 1.02);
+        return Corps(geant: composer(r, l, place, min(max * .76, s * .62)), mot: d, tailleMot: s);
+      default:
+        return Corps(geant: composer(p.texte, l, hauteur, max));
+    }
+  }
+
+  final (List<String>, double)? geant;
+  final String? mot;
+  final double tailleMot;
+  final List<String>? paragraphes, vers;
+  final double lit;
 }

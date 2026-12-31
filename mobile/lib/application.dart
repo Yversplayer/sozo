@@ -1,8 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart';
+import 'package:flutter_quill/flutter_quill.dart' show FlutterQuillLocalizations;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'ecrans/coquille.dart';
+import 'ecrans/ecriture/ecran_ecriture.dart';
 import 'ecrans/entree/bonjour.dart';
 import 'ecrans/entree/ecran_entree.dart';
 import 'ecrans/entree/introduction.dart';
@@ -11,16 +15,16 @@ import 'noyau/style/couleurs.dart';
 import 'noyau/style/elements.dart';
 import 'noyau/style/textes.dart';
 
-class ApplicationSozo extends StatelessWidget {
+class ApplicationSozo extends ConsumerWidget {
   const ApplicationSozo({super.key});
 
   @override
-  Widget build(BuildContext context) => MaterialApp(
+  Widget build(BuildContext context, WidgetRef ref) => MaterialApp(
     title: 'SŌZŌ',
     debugShowCheckedModeBanner: false,
     locale: const Locale('fr'),
     supportedLocales: const [Locale('fr')],
-    localizationsDelegates: GlobalMaterialLocalizations.delegates,
+    localizationsDelegates: const [...GlobalMaterialLocalizations.delegates, FlutterQuillLocalizations.delegate],
     theme: ThemeData(
       fontFamily: 'Archivo',
       scaffoldBackgroundColor: Teintes.papier,
@@ -28,6 +32,14 @@ class ApplicationSozo extends StatelessWidget {
       splashFactory: NoSplash.splashFactory,
       textSelectionTheme: const TextSelectionThemeData(cursorColor: Teintes.violet, selectionColor: Color(0x66BF70D7), selectionHandleColor: Teintes.orchidee),
     ),
+    // « Moins de mouvements » se choisit dans le téléphone, ou dans Mon profil.
+    builder: (context, page) {
+      final m = MediaQuery.of(context);
+      return MediaQuery(
+        data: m.copyWith(disableAnimations: m.disableAnimations || ref.watch(etatProvider.select((e) => e.moi.calme))),
+        child: page!,
+      );
+    },
     home: const Racine(),
   );
 }
@@ -76,6 +88,15 @@ class _RacineState extends ConsumerState<Racine> with SingleTickerProviderStateM
     if (sobre(context)) _porte.duration = const Duration(milliseconds: 200);
     await _porte.forward(from: 0);
     if (mounted) setState(() => _lieu = _Lieu.dedans);
+  }
+
+  /// Le téléphone a fermé l'application pendant qu'on écrivait, il y a moins d'une demi-journée : on revient à la même page.
+  void _reprendre() {
+    setState(() => _bonjour = false);
+    final e = ref.read(etatProvider).oeuvres.enEcriture;
+    if (e == null) return;
+    final depuis = ref.read(maintenantProvider)().difference(DateTime.fromMillisecondsSinceEpoch(e.le));
+    if (depuis.inHours < 12) unawaited(ouvrirEcriture(context, e.id));
   }
 
   @override
@@ -141,7 +162,7 @@ class _RacineState extends ConsumerState<Racine> with SingleTickerProviderStateM
                   ),
                 ),
               ),
-            if (_bonjour) Bonjour(prenom: ref.read(etatProvider).compte!.prenom, salut: ref.read(salutProvider), fini: () => setState(() => _bonjour = false)),
+            if (_bonjour) Bonjour(prenom: ref.read(etatProvider).compte!.prenom, salut: ref.read(salutProvider), fini: _reprendre),
             if (_revoir)
               AnnotatedRegion<SystemUiOverlayStyle>(
                 value: signes(hautClair: true, basClair: true),

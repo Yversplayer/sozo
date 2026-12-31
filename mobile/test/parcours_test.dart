@@ -60,7 +60,7 @@ void main() {
     expect(bouton('Bienvenue Naomi'), findsOneWidget);
     expect(m.garde['email'], 'naomi@exemple.cd');
     expect(m.garde.keys, containsAll(['nom', 'email', 'ouvert', 'vuIntro', 'favoris']));
-    expect(m.garde.length, 6);
+    expect(m.garde.length, 12);
     expect(m.garde['jour'], '2026-12-30');
 
     await t.tap(bouton('Entrer'));
@@ -147,6 +147,7 @@ void main() {
     expect(m.garde['ouvert'], true);
     await t.tap(bouton('Mon profil'));
     await t.attendre(500);
+    await t.ensureVisible(bouton('Se déconnecter'));
     await t.tap(bouton('Se déconnecter'));
     await t.attendre(700);
     expect(find.byType(EcranEntree), findsOneWidget);
@@ -239,7 +240,7 @@ void main() {
     await t.tap(bouton('Populaires'));
     await t.attendre(500);
     expect(bouton('Avant l’aube, de Naomi Kalala'), findsOneWidget);
-    for (final (nom, titre) in [('Inspiration', 'Inspiration'), ('Plume, écrire', 'Œuvres'), ('Notes', '(Notes)'), ('Mon profil', 'Naomi Kalala')]) {
+    for (final (nom, titre) in [('Inspiration', 'Partager'), ('Plume, écrire', 'Œuvres'), ('Notes', '(Notes)'), ('Mon profil', 'Changer ma photo')]) {
       await t.tap(bouton(nom).last);
       await t.attendre(500);
       expect(bouton(titre), findsWidgets, reason: nom);
@@ -248,6 +249,9 @@ void main() {
     await t.attendre(500);
     expect(find.byType(EcranAccueil).hitTestable(), findsOneWidget);
     await t.tap(bouton('Mon profil'));
+    await t.attendre(500);
+    await t.ensureVisible(bouton('Aide et conditions'));
+    await t.tap(bouton('Aide et conditions'));
     await t.attendre(500);
     await t.tap(bouton('Revoir l’introduction'));
     await t.images();

@@ -1,7 +1,5 @@
 import 'dart:io';
-import 'dart:ui' as ui;
 
-import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sozo/application.dart';
@@ -13,19 +11,6 @@ import 'outils.dart';
 /// Avec SOZO_IMAGES=un dossier, les images y sont écrites pour être regardées.
 void main() {
   setUpAll(polices);
-  final dossier = Platform.environment['SOZO_IMAGES'];
-
-  Future<void> photo(WidgetTester t, String nom) async {
-    expect(t.takeException(), null, reason: nom);
-    if (dossier == null) return;
-    await t.runAsync(() async {
-      final couche = t.binding.rootElement!.renderObject! as RenderView;
-      final im = await (couche.debugLayer! as OffsetLayer).toImage(Offset.zero & couche.size * 2);
-      final octets = await im.toByteData(format: ui.ImageByteFormat.png);
-      await File('$dossier/$nom.png').writeAsBytes(octets!.buffer.asUint8List());
-    });
-  }
-
   Finder champ(int i) => find.byType(EditableText).at(i);
 
   Future<void> tour(WidgetTester t, String n, {required Size taille, double haut = 36, double bas = 0, double texte = 1}) async {
@@ -111,13 +96,7 @@ void main() {
   }
 
   final choix = Platform.environment['SOZO_TAILLE'];
-  for (final (n, taille, haut, bas, texte) in const [
-    ('360', Size(360, 820), 36.0, 0.0, 1.0),
-    ('redmi', Size(360, 820), 40.0, 47.0, 1.0),
-    ('320', Size(320, 568), 24.0, 0.0, 1.0),
-    ('430', Size(430, 932), 59.0, 34.0, 1.0),
-    ('grand', Size(360, 820), 40.0, 47.0, 2.0),
-  ]) {
+  for (final (n, taille, haut, bas, texte) in tailles) {
     if (choix != null && choix != n) continue;
     testWidgets('tous les écrans, $n', (t) => tour(t, n, taille: taille, haut: haut, bas: bas, texte: texte));
   }
